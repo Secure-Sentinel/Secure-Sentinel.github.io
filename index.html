@@ -29,8 +29,8 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261208c">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208d">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -41,11 +41,11 @@
       <a class="brand" href="#top"><b>Berk Yıldırım</b><small data-i18n="brandSub">Endüstri Mühendisi</small></a>
       <nav id="navlinks" class="nav__links">
         <a href="#donusum" data-i18n="navFix">Fark Et – Düzelt</a>
+        <a href="#fire-matrisi"><span class="nn">01</span><span data-i18n="navFm">Fire matrisi</span></a>
+        <a href="#scada"><span class="nn">02</span>Web SCADA</a>
+        <a href="#hesap"><span class="nn">03</span><span data-i18n="navCalc">Hesaplayıcı</span></a>
+        <a href="#portfoy"><span class="nn">04</span>Power BI</a>
         <a href="#projeler" data-i18n="navProj">Projeler</a>
-        <a href="#fire-matrisi" data-i18n="navFm">Fire matrisi</a>
-        <a href="#scada">Web SCADA</a>
-        <a href="#hesap" data-i18n="navCalc">Hesaplayıcı</a>
-        <a href="#portfoy">Power BI</a>
         <a href="#deneyim" data-i18n="navExp">Deneyim</a>
         <a class="btn btn--sm" href="cv/Berk_Yildirim_CV_TR.pdf" data-cv download data-i18n="cvDl">CV indir</a>
       </nav>
@@ -60,7 +60,7 @@
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" id="giris" data-name="Giriş|Home">
       <div class="wrap">
         <div class="hero__top">
           <div>
@@ -77,24 +77,33 @@
           </div>
         </div>
 
-        <div class="plant" id="plant">
-          <div class="plant__head">
-            <div class="plant__title"><span class="live" aria-hidden="true"></span><span data-i18n="plantTitle">Canlı: 48 makinelik üretim simülasyonu</span></div>
-            <div class="plant__stats" id="plantStats"></div>
-          </div>
-          <div class="rows" id="plantRows"></div>
-          <div class="plant__foot">
-            <div class="btns">
-              <a class="btn" href="#scada" data-i18n="openScada">Web SCADA demosunu aç</a>
-              <button class="btn btn--ghost" type="button" data-open-rq data-i18n="rqBtn">İK için 30 saniyelik özet</button>
-            </div>
-            <span class="cvlinks"><span data-i18n="plantHint">Bir kareye tıklayın, makine SCADA ekranında açılır</span> · CV: <a href="cv/Berk_Yildirim_CV_TR.pdf" download>Türkçe</a> · <a href="cv/Berk_Yildirim_CV_EN.pdf" download>English</a></span>
-          </div>
+        <ol class="show" aria-label="Öne çıkan çalışmalar" data-i18n-label="showLabel">
+          <li><a class="show__c" href="#fire-matrisi">
+            <span class="show__n">01</span>
+            <span class="show__v show__v--fm" aria-hidden="true"><i></i><i class="l"></i><i class="h"></i><i></i><i class="z"></i><i class="l"></i><i class="l"></i><i></i><i class="h"></i><i class="z"></i><i></i><i class="l"></i><i class="z"></i><i class="l"></i><i></i><i class="h"></i><i class="l"></i><i class="z"></i></span>
+            <b data-i18n="sh1">Fire matrisi</b><span data-i18n="sh1d">50+ ürün × 12 hafta; sebep, vardiya, makine ve bu haftanın riski</span></a></li>
+          <li><a class="show__c" href="#scada">
+            <span class="show__n">02</span>
+            <span class="show__v show__v--sc" aria-hidden="true"><i></i><i></i><i class="f"></i><i></i><i class="s"></i><i></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i></span>
+            <b data-i18n="sh2">Web SCADA + SQL</b><span data-i18n="sh2d">48 makinelik canlı izleme ekranı ve arkasındaki sorgular</span></a></li>
+          <li><a class="show__c" href="#hesap">
+            <span class="show__n">03</span>
+            <span class="show__v show__v--ca" aria-hidden="true"><i style="width:64%"></i><i style="width:36%"></i></span>
+            <b data-i18n="sh3">Kazanç hesaplayıcı</b><span data-i18n="sh3d">Fire ve enerjide küçük iyileşmenin yıllık karşılığı</span></a></li>
+          <li><a class="show__c" href="#portfoy">
+            <span class="show__n">04</span>
+            <span class="show__v show__v--bi" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:65%"></i><i style="height:80%"></i></span>
+            <b data-i18n="sh4">Power BI portföyü</b><span data-i18n="sh4d">4 rapor, 23 sayfa, 130 DAX ölçüsü</span></a></li>
+        </ol>
+        <div class="hero__act">
+          <button class="btn" type="button" data-open-rq data-i18n="rqBtn">İK için 30 saniyelik özet</button>
+          <a class="btn btn--ghost" href="cv/Berk_Yildirim_CV_TR.pdf" data-cv download data-i18n="cvDl">CV indir</a>
+          <span class="cvlinks">CV: <a href="cv/Berk_Yildirim_CV_TR.pdf" download>Türkçe</a> · <a href="cv/Berk_Yildirim_CV_EN.pdf" download>English</a></span>
         </div>
       </div>
     </section>
 
-    <section class="section" id="donusum">
+    <section class="section" id="donusum" data-name="Fark Et – Düzelt|Notice – Fix">
       <div class="wrap">
         <div class="head">
           <div>
@@ -153,31 +162,11 @@
       </div>
     </section>
 
-    <section class="section section--panel" id="projeler">
+    <section class="section section--panel" id="fire-matrisi" data-name="Fire matrisi|Scrap matrix">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker" data-i18n="pKicker">Vaka çalışmaları</p>
-            <h2 data-i18n="pTitle">12 proje: problem, müdahale, sonuç</h2>
-          </div>
-          <p class="muted" data-i18n="pLead">Ticari rakamlar yüzde ya da kapsam olarak verildi. Karta tıklayınca vaka adım adım açılır; vakalar arasında oklarla gezinebilirsiniz.</p>
-        </div>
-        <div class="chips" role="tablist">
-          <button class="chip is-on" data-filter="all" role="tab" aria-selected="true" data-i18n="fAll">Tümü</button>
-          <button class="chip" data-filter="uretim" role="tab" aria-selected="false" data-i18n="fU">Üretim ve maliyet</button>
-          <button class="chip" data-filter="veri" role="tab" aria-selected="false" data-i18n="fV">Veri ve BI</button>
-          <button class="chip" data-filter="dijital" role="tab" aria-selected="false" data-i18n="fD">Dijitalleşme</button>
-          <button class="chip" data-filter="altyapi" role="tab" aria-selected="false" data-i18n="fA">Altyapı ve otomasyon</button>
-        </div>
-        <div class="cards" id="cards"></div>
-      </div>
-    </section>
-
-    <section class="section" id="fire-matrisi">
-      <div class="wrap">
-        <div class="head">
-          <div>
-            <p class="kicker" data-i18n="fmKicker">Fire matrisi · sentetik veri</p>
+            <p class="kicker"><span class="num">01</span><span data-i18n="fmKicker">Fire matrisi · sentetik veri</span></p>
             <h2 data-i18n="fmTitle">Geçmişte ne olduğu, bu hafta neye dikkat edileceğini söyler</h2>
           </div>
           <p class="muted" data-i18n="fmLead">Kampana ve fren diski üreten bir firmadaki fire çalışmamdan: 50+ ürün satırda, haftalar sütunda, hücrede fire oranı. Hücrenin üzerine gelince sebepler vardiya, ekip ve makineyle açılır. Sağdaki gündem, bu hafta üretilecek ürünleri geçmiş firelerine göre sıralar.</p>
@@ -197,11 +186,11 @@
       </div>
     </section>
 
-    <section class="section section--dark" id="scada">
+    <section class="section section--dark" id="scada" data-name="Web SCADA|Web SCADA">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker" data-i18n="sKicker">Canlı demo · sentetik veri</p>
+            <p class="kicker"><span class="num">02</span><span data-i18n="sKicker">Canlı demo · sentetik veri</span></p>
             <h2 data-i18n="sTitle">Web SCADA: üretim izleme ekranı</h2>
           </div>
           <p class="muted" data-i18n="sLead">İş yerinde Power BI ile kurduğum izleme ekranının web üzerinde yeniden kurgusu: 48 makine, 3 kat. Makinenin üzerine gelince iş emri, ilerleme ve OEE görünür. Bir arızayı kendiniz tetikleyip ekranın nasıl tepki verdiğini izleyebilirsiniz.</p>
@@ -262,11 +251,11 @@
       </div>
     </section>
 
-    <section class="section" id="hesap">
+    <section class="section" id="hesap" data-name="Hesaplayıcı|Calculator">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker" data-i18n="cKicker">Hesaplayıcı</p>
+            <p class="kicker"><span class="num">03</span><span data-i18n="cKicker">Hesaplayıcı</span></p>
             <h2 data-i18n="cTitle">Fire ve enerjide küçük bir iyileşme yılda ne kazandırır?</h2>
           </div>
           <p class="muted" data-i18n="cLead">Kendi tesisinizin rakamlarını kaydırın. Gerçek projelerde ilk işim bu iki kalemi ölçülebilir hale getirmek oluyor; tasarruf, ölçülen yerden başlıyor.</p>
@@ -288,11 +277,11 @@
       </div>
     </section>
 
-    <section class="section section--panel" id="portfoy">
+    <section class="section section--panel" id="portfoy" data-name="Power BI|Power BI">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker" data-i18n="pfKicker">Power BI portföyü</p>
+            <p class="kicker"><span class="num">04</span><span data-i18n="pfKicker">Power BI portföyü</span></p>
             <h2 data-i18n="pfTitle">Dört rapor, 23 sayfa, 130 DAX ölçüsü</h2>
           </div>
           <p class="muted" data-i18n="pfLead">Yıldız şema, zaman zekâsı, hiyerarşiye duyarlı ölçüler ve .pbip ile sürüm kontrolü. Tüm veri sentetik; depoyu klonlayıp raporları kendiniz yenileyebilirsiniz.</p>
@@ -302,7 +291,27 @@
       </div>
     </section>
 
-    <section class="section" id="deneyim">
+    <section class="section" id="projeler" data-name="Projeler|Projects">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker" data-i18n="pKicker">Vaka çalışmaları</p>
+            <h2 data-i18n="pTitle">12 proje: problem, müdahale, sonuç</h2>
+          </div>
+          <p class="muted" data-i18n="pLead">Ticari rakamlar yüzde ya da kapsam olarak verildi. Karta tıklayınca vaka adım adım açılır; vakalar arasında oklarla gezinebilirsiniz.</p>
+        </div>
+        <div class="chips" role="tablist">
+          <button class="chip is-on" data-filter="all" role="tab" aria-selected="true" data-i18n="fAll">Tümü</button>
+          <button class="chip" data-filter="uretim" role="tab" aria-selected="false" data-i18n="fU">Üretim ve maliyet</button>
+          <button class="chip" data-filter="veri" role="tab" aria-selected="false" data-i18n="fV">Veri ve BI</button>
+          <button class="chip" data-filter="dijital" role="tab" aria-selected="false" data-i18n="fD">Dijitalleşme</button>
+          <button class="chip" data-filter="altyapi" role="tab" aria-selected="false" data-i18n="fA">Altyapı ve otomasyon</button>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="deneyim" data-name="Deneyim|Experience">
       <div class="wrap exp">
         <div>
           <p class="kicker" data-i18n="eKicker">Deneyim</p>
@@ -321,7 +330,7 @@
       </div>
     </section>
 
-    <section class="section section--dark" id="iletisim">
+    <section class="section section--dark" id="iletisim" data-name="İletişim|Contact">
       <div class="wrap contact">
         <div>
           <p class="kicker" data-i18n="ctKicker">İletişim</p>
@@ -389,12 +398,12 @@
     <p id="lbCap"></p>
   </dialog>
 
-  <script src="assets/js/i18n.js?v=20261208c"></script>
-  <script src="assets/js/content.js?v=20261208c"></script>
-  <script src="assets/js/content.en.js?v=20261208c"></script>
-  <script src="assets/js/scada-data.js?v=20261208c"></script>
-  <script src="assets/js/scada.js?v=20261208c"></script>
-  <script src="assets/js/firematrix.js?v=20261208c"></script>
-  <script src="assets/js/main.js?v=20261208c"></script>
+  <script src="assets/js/i18n.js?v=20261208d"></script>
+  <script src="assets/js/content.js?v=20261208d"></script>
+  <script src="assets/js/content.en.js?v=20261208d"></script>
+  <script src="assets/js/scada-data.js?v=20261208d"></script>
+  <script src="assets/js/scada.js?v=20261208d"></script>
+  <script src="assets/js/firematrix.js?v=20261208d"></script>
+  <script src="assets/js/main.js?v=20261208d"></script>
 </body>
 </html>

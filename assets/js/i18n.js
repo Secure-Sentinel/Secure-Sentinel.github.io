@@ -48,7 +48,11 @@
     rqTop: "Three strongest cases", copy: "Copy link",
     fmKicker: "Scrap matrix · synthetic data", fmTitle: "What happened before tells you what to watch this week",
     fmLead: "From my scrap work at a brake drum and brake disc manufacturer: 50+ products in rows, weeks in columns, scrap rate in each cell. Hover over a cell to see the causes with shift, team and machine. The agenda on the right lists the products planned for this week, ranked by their past scrap.",
-    fmLogic: "The logic behind it: SQL and risk score"
+    fmLogic: "The logic behind it: SQL and risk score",
+    showLabel: "Featured work", sh1: "Scrap matrix", sh1d: "50+ products × 12 weeks; cause, shift, machine and this week's risk",
+    sh2: "Web SCADA + SQL", sh2d: "Live 48-machine monitoring screen and the queries behind it",
+    sh3: "Savings calculator", sh3d: "What a small gain in scrap and energy is worth per year",
+    sh4: "Power BI portfolio", sh4d: "4 reports, 23 pages, 130 DAX measures"
   };
   const UI = {
     tr: { noticed: "Fark Et", fixed: "Düzelt", intervention: "Müdahale", result: "Sonuç", role: "Benim rolüm", tools: "Araçlar", toDemo: "Canlı demoya git",

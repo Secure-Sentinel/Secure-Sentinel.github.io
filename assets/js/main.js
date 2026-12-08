@@ -50,32 +50,6 @@
     $("#scada").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }
 
-  // ---------- hero live strip ----------
-  if (S) {
-    const GROUPS = [["PRS"], ["KSM"], ["MTB", "DJT"], ["MNT"]];
-    $("#plantRows").innerHTML = GROUPS.map((ists, gi) => {
-      const ms = S.M.filter((m) => ists.includes(m.ist));
-      return `<div class="row"><div class="row__l"><b>${U.groups[gi]}</b> · ${ms.length}</div><div class="tiles">${ms.map((m) =>
-        `<button class="tile" type="button" data-k="${m.kod}" aria-label="${esc(m.kod)}"></button>`).join("")}</div></div>`;
-    }).join("");
-    const tiles = $$("#plantRows .tile");
-    const byK = Object.fromEntries(S.M.map((m) => [m.kod, m]));
-    const paint = () => {
-      const cnt = { RUN: 0, FAULT: 0, SETUP: 0, IDLE: 0 };
-      tiles.forEach((b) => {
-        const m = byK[b.dataset.k]; cnt[m.st]++;
-        b.style.background = S.ST[m.st].renk; b.classList.toggle("f", m.st === "FAULT");
-        b.title = `${m.kod} · ${S.tn(m.ad)} · ${S.ST[m.st].ad}${m.reason ? " · " + S.tf(m.reason) : ""}`;
-      });
-      const act = S.M.filter((m) => m.s.run + m.s.down + m.s.setup > 1);
-      const avg = act.reduce((s, m) => s + S.oee(m).O, 0) / (act.length || 1);
-      const d = (k) => `<i style="background:${S.ST[k].renk}"></i>`;
-      $("#plantStats").innerHTML = `<span>${d("RUN")}<b>${cnt.RUN}</b> ${U.running}</span><span>${d("FAULT")}<b>${cnt.FAULT}</b> ${U.faults}</span><span>${d("SETUP")}<b>${cnt.SETUP}</b> ${U.setup}</span><span>${U.avgOee} <b>${Math.round(avg * 100)}%</b></span>`;
-    };
-    paint(); S.onTick(paint);
-    $("#plantRows").addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) goMachine(b.dataset.k); });
-  }
-
   // ---------- before / after ----------
   const ba = $("#ba"), baR = $("#baRange");
   const setX = (v) => { ba.style.setProperty("--x", v + "%"); baR.value = v; };
@@ -383,9 +357,7 @@ ORDER  BY Saat DESC;`,
   // ---------- section pager (one page per scroll) ----------
   {
     const secs = $$("main > section");
-    const NAMES = EN ? ["Home", "Notice – Fix", "Projects", "Scrap matrix", "Web SCADA", "Calculator", "Power BI", "Experience", "Contact"]
-                     : ["Giriş", "Fark Et – Düzelt", "Projeler", "Fire matrisi", "Web SCADA", "Hesaplayıcı", "Power BI", "Deneyim", "İletişim"];
-    secs.forEach((s, i) => { if (!s.id) s.id = i ? "s" + i : "giris"; });
+    const NAMES = secs.map((s) => (s.dataset.name || s.id).split("|")[EN ? 1 : 0]);
     const pg = document.createElement("nav");
     pg.className = "pager"; pg.setAttribute("aria-label", EN ? "Sections" : "Bölümler");
     pg.innerHTML = secs.map((s, i) => `<a href="#${s.id}"><span>${NAMES[i] || s.id}</span></a>`).join("");
@@ -393,7 +365,7 @@ ORDER  BY Saat DESC;`,
     const dots = $$("a", pg);
     // wheel paging: native scroll inside a tall section, one jump at section edges
     const pageMq = window.matchMedia("(min-width: 901px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const NAV = 61;
+    const NAV = 65;
     let lock = false, jumpT = 0, lastWheel = 0;
     window.addEventListener("wheel", (e) => {
       const t = performance.now(), gap = t - lastWheel; lastWheel = t;
