@@ -36,23 +36,14 @@
 
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); }));
 
+  if (EN) $$(".figs b").forEach((b) => { if (b.textContent.trim() === "~%12") b.textContent = "~12%"; });
+  if (EN) $$("[data-pre]").forEach((el) => { if (el.dataset.pre.includes("%")) { el.dataset.pre = el.dataset.pre.replace("%", ""); el.dataset.suf = "%" + (el.dataset.suf || ""); } });
   if (!reduced) $$("[data-count]").forEach((el) => {
     const to = +el.dataset.count, pre = el.dataset.pre || "", suf = el.dataset.suf || "", t0 = performance.now();
     const f = (t) => { const k = Math.min(1, (t - t0) / 1100), v = Math.round(to * (1 - Math.pow(1 - k, 3))); el.textContent = pre + v + suf; if (k < 1) requestAnimationFrame(f); };
     requestAnimationFrame(f);
   });
 
-  // ---------- toasts ----------
-  const toasts = $("#toasts");
-  function toast(html, action, ok) {
-    const el = document.createElement("div");
-    el.className = "toast" + (ok ? " toast--ok" : "");
-    el.innerHTML = `<p>${html}</p>` + (action ? `<button type="button">${esc(action.label)}</button>` : "");
-    if (action) el.querySelector("button").addEventListener("click", () => { action.fn(); el.remove(); });
-    toasts.appendChild(el);
-    while (toasts.children.length > 3) toasts.firstChild.remove();
-    setTimeout(() => el.remove(), 6500);
-  }
   function goMachine(kod) {
     if (!S) return;
     S.select(kod);
@@ -83,14 +74,6 @@
     };
     paint(); S.onTick(paint);
     $("#plantRows").addEventListener("click", (e) => { const b = e.target.closest(".tile"); if (b) goMachine(b.dataset.k); });
-
-    let lastToast = 0;
-    S.onFault((m, injected) => {
-      const now = Date.now();
-      if (!injected && (!S.isVisible() || now - lastToast < 8000)) return;
-      lastToast = now;
-      toast(`<b>${esc(m.kod)}</b> ${esc(S.tf(m.reason))}${injected ? " · " + U.triggered : ""}`, { label: U.show, fn: () => goMachine(m.kod) });
-    });
   }
 
   // ---------- before / after ----------
@@ -138,6 +121,80 @@
   }));
   cards.addEventListener("click", (e) => { const b = e.target.closest(".card"); if (b) openCase(b.dataset.id); });
 
+
+  // ---------- core logic per case (simplified, shown in the case modal) ----------
+  const LG = {
+    enerji: { sql: `-- ${EN ? "kWh per furnace by shift and team, compared with the furnace's own median" : "Ocak başına vardiya ve ekip bazında kWh, ocağın kendi medyanıyla kıyas"}
+WITH t AS (
+  SELECT e.OcakNo, v.Vardiya, v.Ekip,
+         SUM(e.kWh) / NULLIF(SUM(e.ErgitilenTon), 0) AS kWhTon
+  FROM   dbo.ENERJI_OKUMA AS e          -- ${EN ? "PLC -> RS232 -> SQL, every minute" : "PLC -> RS232 -> SQL, dakikalık"}
+  JOIN   dbo.VARDIYA_PLAN AS v
+         ON e.Zaman BETWEEN v.Baslangic AND v.Bitis
+  GROUP  BY e.OcakNo, v.Vardiya, v.Ekip
+)
+SELECT *, kWhTon / AVG(kWhTon) OVER (PARTITION BY OcakNo) AS Sapma
+FROM   t
+ORDER  BY Sapma DESC;   -- ${EN ? "a coil with persistently high deviation is suspect" : "sürekli yüksek sapan bobin şüpheli"}`,
+      notes: EN ? ["Energy per tonne melted, not raw kWh: output changes would hide the fault otherwise.", "Shift and team are joined from the shift plan, so behaviour and equipment can be told apart."]
+                : ["Ham kWh değil, ergitilen ton başına enerji: yoksa üretim değişimi arızayı gizler.", "Vardiya ve ekip, vardiya planından eşleşir; böylece davranış ile ekipman ayrılır."] },
+    fiyat: { sql: `-- ${EN ? "Cost model I defined for the quotation tool (pseudocode)" : "Teklif aracı için tanımladığım maliyet modeli (sözde kod)"}
+SacMaliyet   = AcinimM2(Kalip) * Kalinlik * Yogunluk * SacKgFiyat
+BaskiMaliyet = RenkSayisi * RenkBirimMaliyet + Lak + Kabartma
+Iscilik      = Sum(IstasyonSureDk * DkMaliyet)        -- ${EN ? "per station" : "istasyon bazında"}
+FirePayi     = (SacMaliyet + BaskiMaliyet) * KalipFireOrani
+BirimMaliyet = SacMaliyet + BaskiMaliyet + Iscilik + FirePayi + Opsiyonlar
+Teklif       = BirimMaliyet * (1 + KarMarji) * AdetKademesi(Adet)`,
+      notes: EN ? ["Every die's dimensions, volume and unit weight were entered once; quotes reuse them.", "I owned the model, the business rules and acceptance criteria; the code was written by the developer."]
+                : ["Her kalıbın ölçü, hacim ve birim ağırlığı bir kez girildi; teklifler bunu kullanıyor.", "Model, iş kuralları ve kabul kriterleri bendeydi; kodu geliştirici yazdı."] },
+    rs: { sql: `-- ${EN ? "One fact view replaces dozens of Excel queries (star schema)" : "Onlarca Excel sorgusunun yerini tek olgu görünümü aldı (yıldız şema)"}
+CREATE VIEW dbo.F_SATIS AS
+SELECT h.FATIRS_NO, h.TARIH, h.CARI_KOD, h.STOK_KOD,
+       h.STHAR_GCMIK AS Miktar,
+       h.STHAR_GCMIK * h.STHAR_NF AS NetTutar
+FROM   dbo.TBLSTHAR AS h
+WHERE  h.STHAR_GCKOD = 'C'           -- ${EN ? "outgoing = sales" : "çıkış = satış"}
+  AND  h.STHAR_HTUR IN ('J', 'K');`,
+      notes: EN ? ["Dimensions (customer, product, date) are separate tables; Power BI only joins keys.", "The report server refreshes on a schedule, so no one runs heavy queries in Excel."]
+                : ["Boyutlar (cari, stok, tarih) ayrı tablolar; Power BI yalnızca anahtarları birleştirir.", "Report Server zamanlanmış yenileniyor; kimse Excel'de ağır sorgu çalıştırmıyor."] },
+    firetakip: { sql: `-- ${EN ? "Entry is a choice, not free text: the app only offers valid combinations" : "Giriş serbest metin değil seçim: uygulama yalnızca geçerli kombinasyonları sunar"}
+SELECT m.MakineKodu, s.SebepKodu, s.SebepAdi
+FROM   dbo.MAKINE        AS m
+JOIN   dbo.MAKINE_SEBEP  AS ms ON ms.MakineId = m.Id
+JOIN   dbo.FIRE_SEBEP    AS s  ON s.Id = ms.SebepId
+WHERE  m.HatKodu = @Hat AND s.Aktif = 1;
+-- ${EN ? "saved row: date, shift, master, machine, cause, quantity" : "kaydedilen satır: tarih, vardiya, usta, makine, sebep, adet"}`,
+      notes: EN ? ["The old Excel had the same machine written three ways; a pick list made it one source.", "Fewer fields means faster entry, which mattered most to the people using it."]
+                : ["Eski Excel'de aynı makine üç farklı yazımla vardı; seçim listesi tek kaynak yaptı.", "Az alan, hızlı giriş demek; kullananlar için en önemli fark buydu."] },
+    erp: { sql: `-- ${EN ? "ABC classification of dies by cumulative revenue share" : "Kalıpların kümülatif ciro payına göre ABC sınıflandırması"}
+WITH c AS (
+  SELECT KalipKodu, SUM(NetTutar) AS Ciro
+  FROM   dbo.F_SATIS
+  WHERE  TARIH >= DATEADD(MONTH, -12, GETDATE())
+  GROUP  BY KalipKodu
+)
+SELECT KalipKodu, Ciro,
+       SUM(Ciro) OVER (ORDER BY Ciro DESC) * 1.0 / SUM(Ciro) OVER () AS KumPay,
+       CASE WHEN SUM(Ciro) OVER (ORDER BY Ciro DESC) * 1.0 / SUM(Ciro) OVER () <= 0.80 THEN 'A'
+            WHEN SUM(Ciro) OVER (ORDER BY Ciro DESC) * 1.0 / SUM(Ciro) OVER () <= 0.95 THEN 'B'
+            ELSE 'C' END AS Sinif
+FROM   c;`,
+      notes: EN ? ["Class A dies were candidates for the robot investment; dead dies fed the MOQ decision."]
+                : ["A sınıfı kalıplar robot yatırımına aday oldu; ölü kalıplar minimum sipariş kararına girdi."] },
+    fire: { link: "#fire-matrisi", notes: EN ? ["Product x week matrix of scrap rates, with cause, shift, team and machine on hover.", "Each week's planned products were ranked by a weighted average of their last six weeks; that ranking was the meeting agenda."]
+                : ["Ürün x hafta fire oranı matrisi; üzerine gelince sebep, vardiya, ekip ve makine.", "Haftalık plandaki ürünler son 6 haftanın ağırlıklı ortalamasıyla sıralandı; bu sıralama toplantının gündemiydi."] },
+    scada: { link: "#sql", notes: EN ? ["OEE = availability × performance × quality, computed from ERP work-order and fault entries."] : ["OEE = kullanılabilirlik × performans × kalite; ERP iş emri ve arıza kayıtlarından hesaplanır."] }
+  };
+  function logicHtml(id) {
+    const g = LG[id]; if (!g) return "";
+    const hlx = (t) => window.hlSQL(t);
+    return `<div class="case__logic"><h4>${EN ? "Core logic" : "Ana mantık"}</h4>
+      ${g.sql ? `<pre class="code">${hlx(g.sql)}</pre>` : ""}
+      ${g.notes ? `<ul>${g.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${g.link ? `<p style="margin:10px 0 0"><a class="btn btn--sm" href="${g.link}" data-close>${g.link === "#sql" ? (EN ? "See the SQL behind the screen" : "Ekranın arkasındaki SQL'e git") : (EN ? "Open the scrap matrix" : "Fire matrisini aç")}</a></p>` : ""}
+    </div>`;
+  }
+
   const modal = $("#caseModal");
   let curCase = 0;
   function openCase(id) {
@@ -158,9 +215,10 @@
         <div><h4>${U.role}</h4><p>${esc(c.role)}</p></div>
         <div><h4>${U.tools}</h4><div class="tags">${c.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
       </div>
+      ${logicHtml(c.id)}
       <div class="case__nav">
         <button class="btn btn--ghost btn--sm" type="button" data-go="${prev.id}">← ${esc(prev.title)}</button>
-        ${c.id === "scada" ? `<a class="btn btn--sm" href="#scada" data-close>${U.toDemo}</a>` : ""}
+        ${c.id === "scada" ? `<a class="btn btn--sm btn--ghost" href="#scada" data-close>${U.toDemo}</a>` : ""}
         <button class="btn btn--ghost btn--sm" type="button" data-go="${next.id}">${esc(next.title)} →</button>
       </div>`;
     if (!modal.open) modal.showModal();
@@ -231,10 +289,7 @@ ORDER  BY Saat DESC;`,
           return { cols: ["Saat", "Uretim", "Fire", "FireYuzde"], num: [1, 2, 3], rows };
         } }
     ];
-    const KW = /\b(SELECT|FROM|JOIN|ON|WHERE|ORDER|BY|GROUP|AS|WITH|TOP|DESC|ASC|AND|NULL)\b/;
-    const hl = (sql) => esc(sql).replace(/(--[^\n]*)|('(?:[^']|'')*')|\b(SUM|DATEDIFF|GETDATE|NULLIF|DATEADD|DATEPART|CAST|DECIMAL|MINUTE|HOUR)\b|\b(SELECT|FROM|JOIN|ON|WHERE|ORDER|BY|GROUP|AS|WITH|TOP|DESC|ASC|AND)\b|\b(\d+(?:\.\d+)?)\b/g,
-      (m, c, s, f, k, n) => c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>` : f ? `<span class="f">${f}</span>` : k ? `<span class="k">${k}</span>` : `<span class="n">${n}</span>`);
-    void KW;
+    const hl = window.hlSQL;
     let qi = 0;
     const tabs = $("#sqlTabs");
     tabs.innerHTML = Q.map((q, i) => `<button role="tab" data-i="${i}" class="${i ? "" : "is-on"}" aria-selected="${!i}">${esc(q.tab)}</button>`).join("");
@@ -325,27 +380,59 @@ ORDER  BY Saat DESC;`,
     <li class="tl"><div class="tl__h"><h3>${esc(t.role)}</h3><span>${esc(t.date)}</span></div>
       <div class="tl__co">${esc(t.co)}</div><ul>${t.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></li>`).join("");
 
+  // ---------- section pager (one page per scroll) ----------
+  {
+    const secs = $$("main > section");
+    const NAMES = EN ? ["Home", "Notice – Fix", "Projects", "Scrap matrix", "Web SCADA", "Calculator", "Power BI", "Experience", "Contact"]
+                     : ["Giriş", "Fark Et – Düzelt", "Projeler", "Fire matrisi", "Web SCADA", "Hesaplayıcı", "Power BI", "Deneyim", "İletişim"];
+    secs.forEach((s, i) => { if (!s.id) s.id = i ? "s" + i : "giris"; });
+    const pg = document.createElement("nav");
+    pg.className = "pager"; pg.setAttribute("aria-label", EN ? "Sections" : "Bölümler");
+    pg.innerHTML = secs.map((s, i) => `<a href="#${s.id}"><span>${NAMES[i] || s.id}</span></a>`).join("");
+    document.body.appendChild(pg);
+    const dots = $$("a", pg);
+    // wheel paging: native scroll inside a tall section, one jump at section edges
+    const pageMq = window.matchMedia("(min-width: 901px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const NAV = 61;
+    let lock = false, jumpT = 0, lastWheel = 0;
+    window.addEventListener("wheel", (e) => {
+      const t = performance.now(), gap = t - lastWheel; lastWheel = t;
+      if (!pageMq.matches || e.ctrlKey || e.shiftKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || document.querySelector("dialog[open]")) return;
+      if (lock) { if (t - jumpT > 650 && gap > 220) lock = false; else { e.preventDefault(); return; } }
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const inner = e.target.closest && e.target.closest(".fm__scroll, .res, .log, .faults, .scada__side, .code");
+      if (inner && inner.scrollHeight > inner.clientHeight + 1 && (dir > 0 ? inner.scrollTop + inner.clientHeight < inner.scrollHeight - 1 : inner.scrollTop > 0)) return;
+      const y = window.scrollY, vh = window.innerHeight;
+      let cur = 0; secs.forEach((s, i) => { if (s.offsetTop - NAV <= y + 2) cur = i; });
+      const s = secs[cur], sTop = s.offsetTop - NAV, sBot = s.offsetTop + s.offsetHeight - vh;
+      let to;
+      if (dir > 0) { if (y < sBot - 2) return; if (cur === secs.length - 1) return; to = secs[cur + 1].offsetTop - NAV; }
+      else {
+        if (y > sTop + 2) return; if (cur === 0) return;
+        const p = secs[cur - 1], pBot = p.offsetTop + p.offsetHeight - vh;
+        to = p.offsetHeight > vh - NAV + 4 ? pBot : p.offsetTop - NAV;
+      }
+      e.preventDefault(); lock = true; jumpT = t;
+      window.scrollTo({ top: Math.max(0, to), behavior: "smooth" });
+    }, { passive: false });
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) dots.forEach((d, i) => d.classList.toggle("is-on", secs[i] === e.target));
+      }), { rootMargin: "-45% 0px -45% 0px" });
+      secs.forEach((s) => io.observe(s));
+    }
+  }
+
   // ---------- recruiter quick view ----------
   const rq = $("#rq");
   $("#rqProj").innerHTML = C.featured.map((id) => { const c = C.cases.find((x) => x.id === id); return `<button type="button" data-case="${id}"><span>${esc(c.title)}</span><em>${esc(c.metric)}</em></button>`; }).join("");
   $("#rqProj").addEventListener("click", (e) => { const b = e.target.closest("[data-case]"); if (b) { rq.close(); openCase(b.dataset.case); } });
-  let nudgeEl = null;
-  const closeNudge = () => { if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; } };
-  $$("[data-open-rq]").forEach((b) => b.addEventListener("click", () => { closeNudge(); store.set("rqSeen", "1"); rq.showModal(); }));
+  $$("[data-open-rq]").forEach((b) => b.addEventListener("click", () => rq.showModal()));
   $("#rqCopy").addEventListener("click", async (e) => {
     const url = location.origin + location.pathname + (EN ? "?lang=en" : "");
     try { await navigator.clipboard.writeText(url); e.target.textContent = U.copied; } catch (err) { e.target.textContent = url; }
     setTimeout(() => { e.target.textContent = U.copy; }, 2500);
   });
-  if (!store.get("rqSeen")) setTimeout(() => {
-    if (store.get("rqSeen") || document.querySelector("dialog[open]")) return;
-    nudgeEl = document.createElement("div");
-    nudgeEl.className = "nudge"; nudgeEl.setAttribute("role", "status");
-    nudgeEl.innerHTML = `${U.nudge}<button type="button" aria-label="${U.close}">×</button>`;
-    nudgeEl.querySelector("button").addEventListener("click", () => { store.set("rqSeen", "1"); closeNudge(); });
-    document.body.appendChild(nudgeEl);
-    setTimeout(closeNudge, 11000);
-  }, 9000);
 
   // ---------- SCADA: inject + guided tour ----------
   if (S) {
@@ -386,12 +473,5 @@ ORDER  BY Saat DESC;`,
     $("#scTour").addEventListener("click", () => show(0));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && step >= 0) endTour(); });
     document.addEventListener("scroll", () => { if (step >= 0) place(); }, { passive: true });
-    if (!store.get("tourDone") && "IntersectionObserver" in window) {
-      const ioT = new IntersectionObserver((es) => {
-        if (!es[0].isIntersecting) return; ioT.disconnect();
-        setTimeout(() => { if (step < 0 && !document.querySelector("dialog[open]")) toast(U.firstTime, { label: U.startTour, fn: () => show(0) }, true); }, 1200);
-      }, { threshold: 0.35 });
-      ioT.observe($("#scadaApp"));
-    }
   }
 }

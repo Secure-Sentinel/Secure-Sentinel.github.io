@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208c">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
@@ -40,8 +40,9 @@
     <div class="wrap nav__in">
       <a class="brand" href="#top"><b>Berk Yıldırım</b><small data-i18n="brandSub">Endüstri Mühendisi</small></a>
       <nav id="navlinks" class="nav__links">
-        <a href="#donusum" data-i18n="navFix">Fark ettik → düzelttik</a>
+        <a href="#donusum" data-i18n="navFix">Fark Et – Düzelt</a>
         <a href="#projeler" data-i18n="navProj">Projeler</a>
+        <a href="#fire-matrisi" data-i18n="navFm">Fire matrisi</a>
         <a href="#scada">Web SCADA</a>
         <a href="#hesap" data-i18n="navCalc">Hesaplayıcı</a>
         <a href="#portfoy">Power BI</a>
@@ -169,6 +170,30 @@
           <button class="chip" data-filter="altyapi" role="tab" aria-selected="false" data-i18n="fA">Altyapı ve otomasyon</button>
         </div>
         <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="section" id="fire-matrisi">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker" data-i18n="fmKicker">Fire matrisi · sentetik veri</p>
+            <h2 data-i18n="fmTitle">Geçmişte ne olduğu, bu hafta neye dikkat edileceğini söyler</h2>
+          </div>
+          <p class="muted" data-i18n="fmLead">Kampana ve fren diski üreten bir firmadaki fire çalışmamdan: 50+ ürün satırda, haftalar sütunda, hücrede fire oranı. Hücrenin üzerine gelince sebepler vardiya, ekip ve makineyle açılır. Sağdaki gündem, bu hafta üretilecek ürünleri geçmiş firelerine göre sıralar.</p>
+        </div>
+        <div class="fm" id="fm">
+          <div class="fm__bar" id="fmBar"></div>
+          <div class="fm__body">
+            <div class="fm__scroll" id="fmScroll"><table class="fm__t" id="fmTable"></table></div>
+            <aside class="fm__side" id="fmSide"></aside>
+          </div>
+          <div class="fm__tip" id="fmTip" role="tooltip" hidden></div>
+        </div>
+        <details class="logic" id="fmLogic">
+          <summary data-i18n="fmLogic">Arkasındaki mantık: SQL ve risk puanı</summary>
+          <div class="logic__body" id="fmLogicBody"></div>
+        </details>
       </div>
     </section>
 
@@ -363,13 +388,13 @@
     <img id="lbImg" alt="">
     <p id="lbCap"></p>
   </dialog>
-  <div class="toasts" id="toasts" aria-live="polite"></div>
 
-  <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/content.js"></script>
-  <script src="assets/js/content.en.js"></script>
-  <script src="assets/js/scada-data.js"></script>
-  <script src="assets/js/scada.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/i18n.js?v=20261208c"></script>
+  <script src="assets/js/content.js?v=20261208c"></script>
+  <script src="assets/js/content.en.js?v=20261208c"></script>
+  <script src="assets/js/scada-data.js?v=20261208c"></script>
+  <script src="assets/js/scada.js?v=20261208c"></script>
+  <script src="assets/js/firematrix.js?v=20261208c"></script>
+  <script src="assets/js/main.js?v=20261208c"></script>
 </body>
 </html>

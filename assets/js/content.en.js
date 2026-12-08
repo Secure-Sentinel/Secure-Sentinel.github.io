@@ -37,10 +37,10 @@ window.CONTENT_EN = {
       role: "Requirements, design, development and user training on the floor.",
       result: "The biggest effect was ease of use. Scrap reporting now rests on one reliable source." },
     { id: "fire", cat: "uretim", where: "Foundry & machining", title: "Scrap reduction program",
-      short: "Root cause analysis and corrective action meetings for scrap, the biggest cost item.",
-      metric: "Significant drop in scrap", tags: ["Root cause analysis", "Pareto", "Power BI", "PDCA"],
+      short: "Scrap matrix across 50+ brake drum and disc products, root cause analysis and corrective action meetings.",
+      metric: "Significant drop in scrap", tags: ["Scrap matrix", "Root cause analysis", "Pareto", "Power BI", "PDCA"],
       problem: "In the foundry and machining plants, scrap was one of the company's largest cost items.",
-      approach: "I classified scrap causes and prioritized them with Pareto, started corrective action meetings around the production schedule and followed up with Power BI reports.",
+      approach: "I put foundry and machining scrap into a product x week matrix, with cause, shift, team and machine behind every cell. I ranked each week's planned products by their past scrap and built the corrective action meeting agenda from that list, followed up with Power BI.",
       role: "Analysis, reporting, and the design and follow-up of the meetings.",
       result: "Scrap fell significantly. The figure is not shared because it is commercial information." },
     { id: "portal", cat: "dijital", where: "Metal packaging manufacturer", title: "Management decision support portal",
@@ -90,7 +90,8 @@ window.CONTENT_EN = {
     { case: "enerji", a: "Very high energy bill, source of consumption unknown", b: "Furnace consumption flows from the PLC into SQL; a faulty coil was found, bill down ~12%" },
     { case: "rs", a: "Queries scattered across Excel files, reports won't open", b: "On-premise Report Server: 15+ users on one source, license-free" },
     { case: "fiyat", a: "Every quote prepared by hand, different from person to person", b: "Every cost driver in one model; a quote is ready in minutes" },
-    { case: "scada", a: "Walking the floor to see which machine is running what", b: "30+ machines on the floor plan, live on shop-floor screens" }
+    { case: "scada", a: "Walking the floor to see which machine is running what", b: "30+ machines on the floor plan, live on shop-floor screens" },
+    { case: "fire", a: "The same scrap causes return every week; nobody looks back", b: "Scrap matrix: past causes of this week's products reach the meeting in advance" }
   ],
   featured: ["enerji", "fiyat", "scada"],
   portfolio: [

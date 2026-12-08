@@ -1,7 +1,7 @@
 /* English strings for the static page. Turkish is the HTML default. */
 {
   const EN = {
-    skip: "Skip to content", brandSub: "Industrial Engineer", navFix: "Noticed → fixed", navProj: "Projects", navCalc: "Calculator",
+    skip: "Skip to content", brandSub: "Industrial Engineer", navFix: "Notice – Fix", navFm: "Scrap matrix", navProj: "Projects", navCalc: "Calculator",
     navExp: "Experience", cvDl: "Download CV", menu: "Menu",
     heroKicker: "Digital transformation and business intelligence · Kocaeli / Istanbul",
     heroTitle: "I turn factory data into tools people use every day.",
@@ -45,10 +45,13 @@
     rqRolesList: "<li>Production BI / business intelligence specialist</li><li>Digital transformation specialist</li><li>ERP process engineer</li><li>Data analyst (manufacturing)</li>",
     rqLog: "Logistics", rqLogList: "<li>Based in Çayırova, Kocaeli; easy commute to Gebze and Istanbul's Anatolian side</li><li>On-site, hybrid or remote</li><li>Military service completed · English B1+</li>",
     rqF1: "lower energy bill", rqF2: "machines on one screen", rqF3: "license-free report users", rqF4: "quotation time",
-    rqTop: "Three strongest cases", copy: "Copy link"
+    rqTop: "Three strongest cases", copy: "Copy link",
+    fmKicker: "Scrap matrix · synthetic data", fmTitle: "What happened before tells you what to watch this week",
+    fmLead: "From my scrap work at a brake drum and brake disc manufacturer: 50+ products in rows, weeks in columns, scrap rate in each cell. Hover over a cell to see the causes with shift, team and machine. The agenda on the right lists the products planned for this week, ranked by their past scrap.",
+    fmLogic: "The logic behind it: SQL and risk score"
   };
   const UI = {
-    tr: { noticed: "Fark ettik", fixed: "Düzelttik", intervention: "Müdahale", result: "Sonuç", role: "Benim rolüm", tools: "Araçlar", toDemo: "Canlı demoya git",
+    tr: { noticed: "Fark Et", fixed: "Düzelt", intervention: "Müdahale", result: "Sonuç", role: "Benim rolüm", tools: "Araçlar", toDemo: "Canlı demoya git",
       pages: "sayfa", visuals: "görsel", measures: "DAX ölçüsü", github: "GitHub'da incele", running: "çalışıyor", faults: "arıza", setup: "ayar", avgOee: "Ort. OEE",
       groups: ["Pres", "Kesim", "Matbaa ve dijital", "Montaj"], show: "Göster", triggered: "tetiklendi", copied: "Kopyalandı ✓", copy: "Linki kopyala",
       firstTime: "<b>İlk kez mi?</b> 4 adımlık turla ekranı tanıyın.", startTour: "Turu başlat",
@@ -56,9 +59,9 @@
       tour: [["Makineyi inceleyin", "Bir makinenin üzerine gelin ya da dokunun: iş emri, ürün, ilerleme ve OEE görünür. Tıklayınca sağda ayrıntı açılır."],
         ["Arızalar öne çıkar", "Kırmızı yanıp sönen makineler arızada. Listeden birine tıklayınca ilgili kat açılır ve makine seçilir; süre dakika dakika işler."],
         ["OEE kırılımı", "Kullanılabilirlik × performans × kalite. Son olaylar makinenin kalıp değişimi, arıza ve üretim geçmişini gösterir."],
-        ["Siz deneyin", "Bir arıza tetikleyin: bildirim düşer, makine kırmızıya döner, KPI'lar ve olay akışı anında güncellenir."]],
+        ["Siz deneyin", "Bir arıza tetikleyin: makine kırmızıya döner, KPI'lar ve olay akışı anında güncellenir."]],
       themeDark: "Koyu temaya geç", themeLight: "Açık temaya geç" },
-    en: { noticed: "Noticed", fixed: "Fixed", intervention: "Intervention", result: "Result", role: "My role", tools: "Tools", toDemo: "Go to the live demo",
+    en: { noticed: "Notice", fixed: "Fix", intervention: "Intervention", result: "Result", role: "My role", tools: "Tools", toDemo: "Go to the live demo",
       pages: "pages", visuals: "visuals", measures: "DAX measures", github: "View on GitHub", running: "running", faults: "faults", setup: "setup", avgOee: "Avg. OEE",
       groups: ["Press", "Cutting", "Print and digital", "Assembly"], show: "Show", triggered: "triggered", copied: "Copied ✓", copy: "Copy link",
       firstTime: "<b>First time here?</b> Take a 4-step tour of the screen.", startTour: "Start tour",
@@ -66,7 +69,7 @@
       tour: [["Inspect a machine", "Hover over or tap a machine to see its work order, product, progress and OEE. Click it to open the details on the right."],
         ["Faults stand out", "Machines blinking red are down. Click one in the list to jump to its floor and select it; the downtime counts up minute by minute."],
         ["OEE breakdown", "Availability × performance × quality. Recent events show the machine's die changes, faults and production history."],
-        ["Try it yourself", "Trigger a fault: a notification appears, the machine turns red and the KPIs and event log update instantly."]],
+        ["Try it yourself", "Trigger a fault: the machine turns red and the KPIs and event log update instantly."]],
       themeDark: "Switch to dark theme", themeLight: "Switch to light theme" }
   };
   window.UI = UI[window.LANG] || UI.tr;

@@ -59,11 +59,11 @@ window.CONTENT = {
     {
       id: "fire", cat: "uretim", ico: "♻️", where: "Döküm & talaşlı imalat",
       title: "Fire azaltma programı",
-      short: "En büyük maliyet kalemi olan fire için sebep analizi ve önleyici faaliyet toplantıları.",
+      short: "50+ ürünlük kampana ve fren diski gamında fire matrisi, sebep analizi ve önleyici faaliyet toplantıları.",
       metric: "Belirgin fire düşüşü",
-      tags: ["Kök neden analizi", "Pareto", "Power BI", "PDCA"],
+      tags: ["Fire matrisi", "Kök neden analizi", "Pareto", "Power BI", "PDCA"],
       problem: "Dökümhane ve talaşlı imalatta fire, şirketin en büyük maliyet kalemlerinden biriydi.",
-      approach: "Fire sebeplerini sınıflandırıp Pareto ile önceliklendirdim. Üretilecek ürün listesine göre önleyici faaliyet toplantılarını başlattım ve Power BI raporlarıyla düzenli takip ettim.",
+      approach: "Dökümhane ve talaşlı imalat firelerini ürün x hafta matrisinde topladım; her hücrede sebep, vardiya, ekip ve makine kırılımı vardı. O hafta üretilecek ürünleri geçmiş firelerine göre sıralayıp önleyici faaliyet toplantılarının gündemini bu listeyle kurdum, Power BI ile düzenli takip ettim.",
       role: "Analiz, raporlama ve toplantıların kurgusu ile takibi.",
       result: "Fire belirgin şekilde düştü. Rakam, ticari bilgi olduğu için paylaşılmıyor."
     },
@@ -140,7 +140,8 @@ window.CONTENT = {
     { case: "enerji", a: "Enerji faturası çok yüksek, tüketimin kaynağı bilinmiyor", b: "Ocak tüketimi PLC'den SQL'e akıyor; arızalı bobin bulundu, fatura ~%12 düştü" },
     { case: "rs", a: "Sorgular Excel'lere dağılmış, raporlar açılmıyor", b: "Şirket içi Report Server: 15+ kullanıcı tek kaynaktan, lisanssız" },
     { case: "fiyat", a: "Teklif her seferinde elle hazırlanıyor, kişiye göre değişiyor", b: "Tüm maliyet parametreleri tek modelde; teklif dakikalar içinde hazır" },
-    { case: "scada", a: "Hangi makinenin ne çalıştığını görmek için sahaya inmek gerekiyor", b: "30+ makine kat planı üzerinde, sahadaki ekranlarda canlı" }
+    { case: "scada", a: "Hangi makinenin ne çalıştığını görmek için sahaya inmek gerekiyor", b: "30+ makine kat planı üzerinde, sahadaki ekranlarda canlı" },
+    { case: "fire", a: "Aynı fire sebepleri her hafta tekrar ediyor, kimse geçmişe bakmıyor", b: "Fire matrisi: bu hafta üretilecek ürünlerin geçmiş sebepleri toplantıya önceden geliyor" }
   ],
   featured: ["enerji", "fiyat", "scada"],
 
