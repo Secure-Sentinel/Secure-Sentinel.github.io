@@ -13,6 +13,19 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="tr" href="https://secure-sentinel.github.io/?lang=tr">
+  <link rel="alternate" hreflang="en" href="https://secure-sentinel.github.io/?lang=en">
+  <script>
+    (function () {
+      var ls = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+      var q = new URLSearchParams(location.search).get("lang");
+      var lang = (q || ls("lang") || "tr") === "en" ? "en" : "tr";
+      window.LANG = lang;
+      document.documentElement.lang = lang;
+      var th = ls("theme");
+      if (th === "dark" || th === "light") document.documentElement.dataset.theme = th;
+    })();
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,92 +33,97 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip" href="#main">İçeriğe geç</a>
+  <a class="skip" href="#main" data-i18n="skip">İçeriğe geç</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
 
   <header class="nav" id="top">
     <div class="wrap nav__in">
-      <a class="brand" href="#top" aria-label="Başa dön"><b>Berk Yıldırım</b><small>Endüstri Mühendisi</small></a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="navlinks">Menü</button>
+      <a class="brand" href="#top"><b>Berk Yıldırım</b><small data-i18n="brandSub">Endüstri Mühendisi</small></a>
       <nav id="navlinks" class="nav__links">
-        <a href="#donusum">Fark ettik → düzelttik</a>
-        <a href="#projeler">Projeler</a>
+        <a href="#donusum" data-i18n="navFix">Fark ettik → düzelttik</a>
+        <a href="#projeler" data-i18n="navProj">Projeler</a>
         <a href="#scada">Web SCADA</a>
+        <a href="#hesap" data-i18n="navCalc">Hesaplayıcı</a>
         <a href="#portfoy">Power BI</a>
-        <a href="#deneyim">Deneyim</a>
-        <a class="btn btn--sm" href="cv/Berk_Yildirim_CV_TR.pdf" download>CV indir</a>
+        <a href="#deneyim" data-i18n="navExp">Deneyim</a>
+        <a class="btn btn--sm" href="cv/Berk_Yildirim_CV_TR.pdf" data-cv download data-i18n="cvDl">CV indir</a>
       </nav>
+      <div class="navtools">
+        <a class="tbtn" id="langBtn" href="?lang=en" hreflang="en" aria-label="English">EN</a>
+        <button class="tbtn" id="themeBtn" type="button" aria-label="Koyu temaya geç">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="nav__toggle" aria-expanded="false" aria-controls="navlinks" data-i18n="menu">Menü</button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO: title row + live factory strip -->
     <section class="hero">
       <div class="wrap">
         <div class="hero__top">
           <div>
-            <p class="kicker">Dijital dönüşüm ve iş zekası · Kocaeli / İstanbul</p>
-            <h1>Fabrika verisini her gün kullanılan araçlara dönüştürüyorum.</h1>
-            <p class="hero__lead">ERP ve makine verisini SQL ile modelliyorum. Kâğıt ve Excel'de dağınık duran süreçleri izleme ekranlarına,
+            <p class="kicker" data-i18n="heroKicker">Dijital dönüşüm ve iş zekası · Kocaeli / İstanbul</p>
+            <h1 data-i18n="heroTitle">Fabrika verisini her gün kullanılan araçlara dönüştürüyorum.</h1>
+            <p class="hero__lead" data-i18n="heroLead">ERP ve makine verisini SQL ile modelliyorum. Kâğıt ve Excel'de dağınık duran süreçleri izleme ekranlarına,
               takip uygulamalarına ve yönetim raporlarına çeviriyorum. Fire, enerji, maliyet ve fiyatlandırmada problemi sahada bulup çözümü kullanıma sokuyorum.</p>
           </div>
-          <div class="figs" aria-label="Öne çıkan sonuçlar">
-            <div><b data-count="12" data-pre="~%">~%12</b><span>enerji faturası düşüşü, tarife zamlarına rağmen</span></div>
-            <div><b data-count="30" data-suf="+">30+</b><span>makine tek izleme ekranında</span></div>
-            <div><b data-count="15" data-suf="+">15+</b><span>kullanıcıya lisanssız raporlama</span></div>
-            <div><b>gün→dk</b><span>teklif hazırlama süresi</span></div>
+          <div class="figs" data-i18n-label="figsLabel" aria-label="Öne çıkan sonuçlar">
+            <div><b data-count="12" data-pre="~%">~%12</b><span data-i18n="fig1">enerji faturası düşüşü, tarife zamlarına rağmen</span></div>
+            <div><b data-count="30" data-suf="+">30+</b><span data-i18n="fig2">makine tek izleme ekranında</span></div>
+            <div><b data-count="15" data-suf="+">15+</b><span data-i18n="fig3">kullanıcıya lisanssız raporlama</span></div>
+            <div><b data-i18n="fig4b">gün→dk</b><span data-i18n="fig4">teklif hazırlama süresi</span></div>
           </div>
         </div>
 
         <div class="plant" id="plant">
           <div class="plant__head">
-            <div class="plant__title"><span class="live" aria-hidden="true"></span>Canlı: 48 makinelik üretim simülasyonu</div>
-            <div class="plant__stats" id="plantStats" aria-live="off"></div>
+            <div class="plant__title"><span class="live" aria-hidden="true"></span><span data-i18n="plantTitle">Canlı: 48 makinelik üretim simülasyonu</span></div>
+            <div class="plant__stats" id="plantStats"></div>
           </div>
           <div class="rows" id="plantRows"></div>
           <div class="plant__foot">
             <div class="btns">
-              <a class="btn" href="#scada">Web SCADA demosunu aç</a>
-              <button class="btn btn--ghost" type="button" data-open-rq>İK için 30 saniyelik özet</button>
+              <a class="btn" href="#scada" data-i18n="openScada">Web SCADA demosunu aç</a>
+              <button class="btn btn--ghost" type="button" data-open-rq data-i18n="rqBtn">İK için 30 saniyelik özet</button>
             </div>
-            <span class="cvlinks">Bir kareye tıklayın, makine SCADA ekranında açılır · CV: <a href="cv/Berk_Yildirim_CV_TR.pdf" download>Türkçe</a> · <a href="cv/Berk_Yildirim_CV_EN.pdf" download>English</a></span>
+            <span class="cvlinks"><span data-i18n="plantHint">Bir kareye tıklayın, makine SCADA ekranında açılır</span> · CV: <a href="cv/Berk_Yildirim_CV_TR.pdf" download>Türkçe</a> · <a href="cv/Berk_Yildirim_CV_EN.pdf" download>English</a></span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- NOTICED -> FIXED -->
     <section class="section" id="donusum">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker">Nasıl çalışırım</p>
-            <h2>Önce sahada fark ediyorum, sonra kalıcı olarak düzeltiyorum</h2>
+            <p class="kicker" data-i18n="nfKicker">Nasıl çalışırım</p>
+            <h2 data-i18n="nfTitle">Önce sahada fark ediyorum, sonra kalıcı olarak düzeltiyorum</h2>
           </div>
-          <p class="muted">Kaydırıcıyı sürükleyin: solda fire takibinin başlangıçtaki hali, sağda kurduğum uygulama. Sağdaki satırlar diğer projelerde neyi fark edip neyi düzelttiğimi gösteriyor. Satıra tıklayınca vaka açılır.</p>
+          <p class="muted" data-i18n="nfLead">Kaydırıcıyı sürükleyin: solda fire takibinin başlangıçtaki hali, sağda kurduğum uygulama. Sağdaki satırlar diğer projelerde neyi fark edip neyi düzelttiğimi gösteriyor. Satıra tıklayınca vaka açılır.</p>
         </div>
         <div class="nf">
           <div>
             <div class="ba" id="ba">
               <div class="ba__pane ba__after" aria-hidden="true">
-                <div class="ba__bar"><span class="lamp lamp--ok"></span>Fire takip · hat / makine / usta</div>
+                <div class="ba__bar"><span class="lamp lamp--ok"></span><span data-i18n="baApp">Fire takip · hat / makine / usta</span></div>
                 <div class="dash">
-                  <div><span>Bugün fire oranı</span><b class="ok">%2,1 ↓</b></div>
-                  <div><span>Kayıt eksikliği</span><b>0</b></div>
-                  <div><span>Giriş süresi</span><b>~20 sn</b></div>
+                  <div><span data-i18n="baK1">Bugün fire oranı</span><b class="ok">%2,1 ↓</b></div>
+                  <div><span data-i18n="baK2">Kayıt eksikliği</span><b>0</b></div>
+                  <div><span data-i18n="baK3">Giriş süresi</span><b>~20 sn</b></div>
                 </div>
                 <div class="pareto">
-                  <div><span>Sac sıkışması</span><i style="width:100%"></i><em>%34</em></div>
-                  <div><span>Kalıp ayarı</span><i style="width:65%"></i><em>%22</em></div>
-                  <div><span>Malzeme</span><i style="width:53%"></i><em>%18</em></div>
-                  <div><span>Diğer</span><i style="width:41%"></i><em>%14</em></div>
-                  <div><span>Operatör</span><i style="width:35%"></i><em>%12</em></div>
+                  <div><span data-i18n="baP1">Sac sıkışması</span><i style="width:100%"></i><em>%34</em></div>
+                  <div><span data-i18n="baP2">Kalıp ayarı</span><i style="width:65%"></i><em>%22</em></div>
+                  <div><span data-i18n="baP3">Malzeme</span><i style="width:53%"></i><em>%18</em></div>
+                  <div><span data-i18n="baP4">Diğer</span><i style="width:41%"></i><em>%14</em></div>
+                  <div><span data-i18n="baP5">Operatör</span><i style="width:35%"></i><em>%12</em></div>
                 </div>
               </div>
               <div class="ba__pane ba__before" aria-hidden="true">
                 <div class="ba__bar"><span class="x">X</span>fire_takip_SON_v3_guncel(2).xlsx</div>
                 <table class="xl">
-                  <tr><th>Tarih</th><th>Makine</th><th>Fire</th><th>Sebep</th></tr>
+                  <tr><th data-i18n="xlDate">Tarih</th><th data-i18n="xlMac">Makine</th><th data-i18n="xlScrap">Fire</th><th data-i18n="xlReason">Sebep</th></tr>
                   <tr><td>12.03</td><td>PRS 8</td><td>140</td><td>kalıp??</td></tr>
                   <tr><td class="y">12/3/26</td><td>prs-08</td><td class="r">#N/A</td><td class="g"></td></tr>
                   <tr><td>13 mart</td><td class="y">Pres8</td><td>90 kg?</td><td>sac</td></tr>
@@ -113,68 +131,65 @@
                   <tr><td>14.03</td><td>?</td><td>35</td><td class="y">DİĞER</td></tr>
                   <tr><td>14.03</td><td>MNT 4</td><td class="g"></td><td>bkz. diğer dosya</td></tr>
                 </table>
-                <div class="sticky">"Fire toplamı neden tutmuyor?"</div>
+                <div class="sticky" data-i18n="baNote">"Fire toplamı neden tutmuyor?"</div>
               </div>
-              <span class="ba__tag ba__tag--l">Önce</span><span class="ba__tag ba__tag--r">Sonra</span>
+              <span class="ba__tag ba__tag--l" data-i18n="before">Önce</span><span class="ba__tag ba__tag--r" data-i18n="after">Sonra</span>
               <div class="ba__handle" aria-hidden="true"></div>
-              <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Önce ve sonra karşılaştırma kaydırıcısı">
+              <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Önce / sonra">
             </div>
-            <p class="ba__cap">Temsilî görünüm, örnek veri. Gerçek fark: aynı makine üç farklı yazımla kayıtlıydı; uygulama seçimli girişle tek kaynak oldu.</p>
+            <p class="ba__cap" data-i18n="baCap">Temsilî görünüm, örnek veri. Gerçek fark: aynı makine üç farklı yazımla kayıtlıydı; uygulama seçimli girişle tek kaynak oldu.</p>
           </div>
           <ul class="fixes" id="fixes"></ul>
         </div>
 
-        <div class="route" aria-label="Çalışma adımları">
+        <div class="route">
           <span class="route__tok" aria-hidden="true"></span>
-          <div class="st"><h3>Sahaya in</h3><p>Süreci yerinde izle, kâğıdı ve Excel'i topla, kimin neye zaman kaybettiğini gör.</p></div>
-          <div class="st"><h3>Veriyi bul</h3><p>ERP tablolarını haritala, eksik kaydı tespit et, tek doğru kaynağı belirle.</p></div>
-          <div class="st"><h3>Hızlı çöz</h3><p>SQL modeli, rapor ya da uygulama. Yapay zeka araçlarıyla günler içinde çalışan ilk sürüm.</p></div>
-          <div class="st"><h3>Benimset, ölç</h3><p>Kullanıcıyla birlikte düzelt, sahada eğit, önce/sonra farkını ölç.</p></div>
+          <div class="st"><h3 data-i18n="r1">Sahaya in</h3><p data-i18n="r1d">Süreci yerinde izle, kâğıdı ve Excel'i topla, kimin neye zaman kaybettiğini gör.</p></div>
+          <div class="st"><h3 data-i18n="r2">Veriyi bul</h3><p data-i18n="r2d">ERP tablolarını haritala, eksik kaydı tespit et, tek doğru kaynağı belirle.</p></div>
+          <div class="st"><h3 data-i18n="r3">Hızlı çöz</h3><p data-i18n="r3d">SQL modeli, rapor ya da uygulama. Yapay zeka araçlarıyla günler içinde çalışan ilk sürüm.</p></div>
+          <div class="st"><h3 data-i18n="r4">Benimset, ölç</h3><p data-i18n="r4d">Kullanıcıyla birlikte düzelt, sahada eğit, önce/sonra farkını ölç.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
     <section class="section section--panel" id="projeler">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker">Vaka çalışmaları</p>
-            <h2>12 proje: problem, müdahale, sonuç</h2>
+            <p class="kicker" data-i18n="pKicker">Vaka çalışmaları</p>
+            <h2 data-i18n="pTitle">12 proje: problem, müdahale, sonuç</h2>
           </div>
-          <p class="muted">Ticari rakamlar yüzde ya da kapsam olarak verildi. Karta tıklayınca vaka adım adım açılır; vakalar arasında oklarla gezinebilirsiniz.</p>
+          <p class="muted" data-i18n="pLead">Ticari rakamlar yüzde ya da kapsam olarak verildi. Karta tıklayınca vaka adım adım açılır; vakalar arasında oklarla gezinebilirsiniz.</p>
         </div>
-        <div class="chips" role="tablist" aria-label="Proje filtresi">
-          <button class="chip is-on" data-filter="all" role="tab" aria-selected="true">Tümü</button>
-          <button class="chip" data-filter="uretim" role="tab" aria-selected="false">Üretim ve maliyet</button>
-          <button class="chip" data-filter="veri" role="tab" aria-selected="false">Veri ve BI</button>
-          <button class="chip" data-filter="dijital" role="tab" aria-selected="false">Dijitalleşme</button>
-          <button class="chip" data-filter="altyapi" role="tab" aria-selected="false">Altyapı ve otomasyon</button>
+        <div class="chips" role="tablist">
+          <button class="chip is-on" data-filter="all" role="tab" aria-selected="true" data-i18n="fAll">Tümü</button>
+          <button class="chip" data-filter="uretim" role="tab" aria-selected="false" data-i18n="fU">Üretim ve maliyet</button>
+          <button class="chip" data-filter="veri" role="tab" aria-selected="false" data-i18n="fV">Veri ve BI</button>
+          <button class="chip" data-filter="dijital" role="tab" aria-selected="false" data-i18n="fD">Dijitalleşme</button>
+          <button class="chip" data-filter="altyapi" role="tab" aria-selected="false" data-i18n="fA">Altyapı ve otomasyon</button>
         </div>
         <div class="cards" id="cards"></div>
       </div>
     </section>
 
-    <!-- SCADA -->
     <section class="section section--dark" id="scada">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker">Canlı demo · sentetik veri</p>
-            <h2>Web SCADA: üretim izleme ekranı</h2>
+            <p class="kicker" data-i18n="sKicker">Canlı demo · sentetik veri</p>
+            <h2 data-i18n="sTitle">Web SCADA: üretim izleme ekranı</h2>
           </div>
-          <p class="muted">İş yerinde Power BI ile kurduğum izleme ekranının web üzerinde yeniden kurgusu: 48 makine, 3 kat. Makinenin üzerine gelince iş emri, ilerleme ve OEE görünür.
-            Bir arızayı kendiniz tetikleyip ekranın nasıl tepki verdiğini izleyebilirsiniz.</p>
+          <p class="muted" data-i18n="sLead">İş yerinde Power BI ile kurduğum izleme ekranının web üzerinde yeniden kurgusu: 48 makine, 3 kat. Makinenin üzerine gelince iş emri, ilerleme ve OEE görünür. Bir arızayı kendiniz tetikleyip ekranın nasıl tepki verdiğini izleyebilirsiniz.</p>
         </div>
 
         <div class="scada" id="scadaApp">
           <div class="scada__bar">
-            <div class="scada__title"><span class="live" aria-hidden="true"></span> TEST FİRMA A.Ş. · Üretim izleme <span class="tag">SİMÜLASYON</span></div>
+            <div class="scada__title"><span class="live" aria-hidden="true"></span> <span data-i18n="sBar">TEST FİRMA A.Ş. · Üretim izleme</span> <span class="tag" data-i18n="sim">SİMÜLASYON</span></div>
             <div class="scada__ctrl">
-              <button class="iconbtn" id="scTour" type="button">Rehberli tur</button>
-              <button class="iconbtn iconbtn--alarm" id="scInject" type="button">Arıza tetikle</button>
+              <button class="iconbtn" id="scTour" type="button" data-i18n="tour">Rehberli tur</button>
+              <button class="iconbtn iconbtn--alarm" id="scInject" type="button" data-i18n="inject">Arıza tetikle</button>
               <span class="clock" id="scClock">--:--</span>
-              <div class="seg" role="group" aria-label="Simülasyon hızı">
+              <div class="seg" role="group">
                 <button data-speed="1" class="is-on">1×</button>
                 <button data-speed="5">5×</button>
                 <button data-speed="20">20×</button>
@@ -182,77 +197,114 @@
               <button class="iconbtn" id="scPause" aria-label="Duraklat">❚❚</button>
             </div>
           </div>
-
           <div class="kpis" id="scKpis"></div>
-
           <div class="scada__body">
             <div>
-              <div class="floors" role="tablist" aria-label="Kat seçimi" id="scFloors"></div>
+              <div class="floors" role="tablist" id="scFloors"></div>
               <div class="legend" id="scLegend"></div>
               <div class="plan" id="scPlan"></div>
               <div class="hourly">
-                <div class="hourly__head"><span>Son 12 saat · saatlik üretim (adet)</span><span id="scHourlyTotal"></span></div>
-                <svg id="scHourly" viewBox="0 0 600 90" preserveAspectRatio="none" aria-label="Saatlik üretim grafiği"></svg>
+                <div class="hourly__head"><span data-i18n="hourly">Son 12 saat · saatlik üretim (adet)</span><span id="scHourlyTotal"></span></div>
+                <svg id="scHourly" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"></svg>
               </div>
             </div>
             <aside class="scada__side">
-              <div class="panel" id="scDetail"><p class="muted">Ayrıntı için plandaki bir makineye tıklayın.</p></div>
-              <div class="panel" id="scFaultPanel"><h4>Aktif arızalar</h4><ul class="faults" id="scFaults"></ul></div>
-              <div class="panel"><h4>Olay akışı</h4><ul class="log" id="scLog"></ul></div>
+              <div class="panel" id="scDetail"></div>
+              <div class="panel" id="scFaultPanel"><h4 data-i18n="activeFaults">Aktif arızalar</h4><ul class="faults" id="scFaults"></ul></div>
+              <div class="panel"><h4 data-i18n="eventLog">Olay akışı</h4><ul class="log" id="scLog"></ul></div>
             </aside>
           </div>
           <div class="tip" id="scTip" role="tooltip" hidden></div>
         </div>
-        <p class="note">Gerçek kurulumda veri, operatörlerin ERP'ye (Netsis) girdiği iş başlangıç ve arıza kayıtlarından SQL ile okunur; PLC bağlantısı yoktur.
-          Bu demo aynı mantığı <a href="https://github.com/Secure-Sentinel/powerbi-portfolio">sentetik veri üreteciyle</a> tarayıcıda canlandırır.</p>
+
+        <div class="sql" id="sql">
+          <div class="sql__head">
+            <div>
+              <h3 data-i18n="sqlTitle">Ekranın arkasındaki SQL</h3>
+              <p data-i18n="sqlLead">Gerçek kurulumdaki sorguların sadeleştirilmiş hali. Sağdaki sonuç tablosu yukarıdaki canlı simülasyondan her saniye yeniden hesaplanır.</p>
+            </div>
+            <div class="sql__tabs" id="sqlTabs" role="tablist"></div>
+          </div>
+          <div class="sql__body">
+            <pre class="code" id="sqlCode"></pre>
+            <div class="res">
+              <div class="res__meta"><span><span class="live" aria-hidden="true"></span><span id="sqlRows"></span></span><span id="sqlTime"></span></div>
+              <table id="sqlRes"></table>
+            </div>
+          </div>
+        </div>
+        <p class="note" data-i18n="sNote">Gerçek kurulumda veri, operatörlerin ERP'ye (Netsis) girdiği iş başlangıç ve arıza kayıtlarından SQL ile okunur; PLC bağlantısı yoktur. Bu demo aynı mantığı sentetik veri üreteciyle tarayıcıda canlandırır.</p>
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-    <section class="section" id="portfoy">
+    <section class="section" id="hesap">
       <div class="wrap">
         <div class="head">
           <div>
-            <p class="kicker">Power BI portföyü</p>
-            <h2>Dört rapor, 23 sayfa, 130 DAX ölçüsü</h2>
+            <p class="kicker" data-i18n="cKicker">Hesaplayıcı</p>
+            <h2 data-i18n="cTitle">Fire ve enerjide küçük bir iyileşme yılda ne kazandırır?</h2>
           </div>
-          <p class="muted">Yıldız şema, zaman zekâsı, hiyerarşiye duyarlı ölçüler ve <code>.pbip</code> ile sürüm kontrolü. Tüm veri sentetik; depoyu klonlayıp raporları kendiniz yenileyebilirsiniz.</p>
+          <p class="muted" data-i18n="cLead">Kendi tesisinizin rakamlarını kaydırın. Gerçek projelerde ilk işim bu iki kalemi ölçülebilir hale getirmek oluyor; tasarruf, ölçülen yerden başlıyor.</p>
+        </div>
+        <div class="calc">
+          <div class="calc__in" id="calcIn"></div>
+          <div class="calc__out">
+            <p class="kicker" data-i18n="cOut">Tahmini yıllık kazanç</p>
+            <div class="big" id="cBig">₺0</div>
+            <div class="split"><i class="a" id="cA"></i><i class="b" id="cB"></i></div>
+            <div class="legend2" id="cLeg"></div>
+            <div class="sum" id="cSum"></div>
+            <div class="calc__links">
+              <button class="btn btn--sm btn--ghost" type="button" data-case-open="fire" data-i18n="cFire">Fire vakasını oku</button>
+              <button class="btn btn--sm btn--ghost" type="button" data-case-open="enerji" data-i18n="cEnergy">Enerji vakasını oku</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--panel" id="portfoy">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <p class="kicker" data-i18n="pfKicker">Power BI portföyü</p>
+            <h2 data-i18n="pfTitle">Dört rapor, 23 sayfa, 130 DAX ölçüsü</h2>
+          </div>
+          <p class="muted" data-i18n="pfLead">Yıldız şema, zaman zekâsı, hiyerarşiye duyarlı ölçüler ve .pbip ile sürüm kontrolü. Tüm veri sentetik; depoyu klonlayıp raporları kendiniz yenileyebilirsiniz.</p>
         </div>
         <div class="pf__tabs" role="tablist" id="pfTabs"></div>
         <div class="pf__view" id="pfView"></div>
       </div>
     </section>
 
-    <!-- EXPERIENCE + SKILLS -->
-    <section class="section section--panel" id="deneyim">
+    <section class="section" id="deneyim">
       <div class="wrap exp">
         <div>
-          <p class="kicker">Deneyim</p>
-          <h2>Yol haritası</h2>
+          <p class="kicker" data-i18n="eKicker">Deneyim</p>
+          <h2 data-i18n="eTitle">Yol haritası</h2>
           <ol class="timeline" id="timeline"></ol>
           <div class="edu">
-            <div><b>Balıkesir Üniversitesi</b>, Endüstri Mühendisliği (Lisans) <span class="muted">2019 – 2023</span></div>
-            <div><b>Data Science & AI Development</b>, Skilled Hub <span class="muted">2026</span> · <b>Veri Analizi ve Yapay Zeka Bootcamp</b>, Miuul <span class="muted">2025</span></div>
+            <div><b data-i18n="uni">Balıkesir Üniversitesi</b>, <span data-i18n="deg">Endüstri Mühendisliği (Lisans)</span> <span class="muted">2019 – 2023</span></div>
+            <div><b>Data Science & AI Development</b>, Skilled Hub <span class="muted">2026</span> · <b data-i18n="miuul">Veri Analizi ve Yapay Zeka Bootcamp</b>, Miuul <span class="muted">2025</span></div>
           </div>
         </div>
         <div>
-          <p class="kicker">Yetkinlikler</p>
-          <h2>Araç kutusu</h2>
+          <p class="kicker" data-i18n="skKicker">Yetkinlikler</p>
+          <h2 data-i18n="skTitle">Araç kutusu</h2>
           <div class="skills" id="skills"></div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="section section--dark" id="iletisim">
       <div class="wrap contact">
         <div>
-          <p class="kicker">İletişim</p>
-          <h2>Bir sonraki dijital dönüşüm projesinde birlikte çalışalım</h2>
-          <p class="muted">Üretimde dijital dönüşüm, iş zekası ve ERP odaklı pozisyonlara açığım. Kocaeli (Gebze, Çayırova, Dilovası) ve İstanbul Anadolu Yakası; ofis, hibrit veya remote.</p>
+          <p class="kicker" data-i18n="ctKicker">İletişim</p>
+          <h2 data-i18n="ctTitle">Bir sonraki dijital dönüşüm projesinde birlikte çalışalım</h2>
+          <p class="muted" data-i18n="ctLead">Üretimde dijital dönüşüm, iş zekası ve ERP odaklı pozisyonlara açığım. Kocaeli (Gebze, Çayırova, Dilovası) ve İstanbul Anadolu Yakası; ofis, hibrit veya remote.</p>
         </div>
         <ul class="contact__list">
-          <li><a href="mailto:berk.yldrm.41@gmail.com"><span>E-posta</span>berk.yldrm.41@gmail.com</a></li>
+          <li><a href="mailto:berk.yldrm.41@gmail.com"><span data-i18n="email">E-posta</span>berk.yldrm.41@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/berk-y%C4%B1ld%C4%B1r%C4%B1m-924287244/" rel="noopener"><span>LinkedIn</span>berk-yıldırım</a></li>
           <li><a href="https://github.com/Secure-Sentinel" rel="noopener"><span>GitHub</span>Secure-Sentinel</a></li>
           <li><a href="cv/Berk_Yildirim_CV_TR.pdf" download><span>CV</span>Türkçe PDF</a><a href="cv/Berk_Yildirim_CV_EN.pdf" download class="sub">English PDF</a></li>
@@ -262,64 +314,60 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap">© <span id="yr">2026</span> Berk Yıldırım · Sitedeki tüm firma, üretim ve rapor verileri sentetiktir.</div>
+    <div class="wrap">© <span id="yr">2026</span> Berk Yıldırım · <span data-i18n="foot">Sitedeki tüm firma, üretim ve rapor verileri sentetiktir.</span></div>
   </footer>
 
-  <!-- recruiter quick view -->
-  <button class="fab" type="button" data-open-rq aria-haspopup="dialog"><span class="lamp" aria-hidden="true"></span><span class="l">İK için </span>30 sn özet</button>
+  <button class="fab" type="button" data-open-rq aria-haspopup="dialog"><span class="lamp" aria-hidden="true"></span><span class="l" data-i18n="fabL">İK için </span><span data-i18n="fab">30 sn özet</span></button>
   <dialog class="rq" id="rq" aria-labelledby="rqTitle">
-    <button class="modal__x" data-close aria-label="Kapat">×</button>
+    <button class="modal__x" data-close aria-label="×">×</button>
     <div class="rq__head">
-      <h2 id="rqTitle">Berk Yıldırım, 30 saniyede</h2>
-      <p>Endüstri mühendisi · Üretim İş Zekası Analisti · 3+ yıl üretim sektörü deneyimi</p>
+      <h2 id="rqTitle" data-i18n="rqTitle">Berk Yıldırım, 30 saniyede</h2>
+      <p data-i18n="rqSub">Endüstri mühendisi · Üretim İş Zekası Analisti · 3+ yıl üretim sektörü deneyimi</p>
     </div>
     <div class="rq__grid">
       <div>
-        <h4>Hedeflediği roller</h4>
-        <ul>
-          <li>Üretim iş zekası / BI uzmanı</li>
-          <li>Dijital dönüşüm uzmanı</li>
-          <li>ERP süreç mühendisi</li>
-          <li>Veri analisti (üretim)</li>
+        <h4 data-i18n="rqRoles">Hedeflediği roller</h4>
+        <ul data-i18n="rqRolesList">
+          <li>Üretim iş zekası / BI uzmanı</li><li>Dijital dönüşüm uzmanı</li><li>ERP süreç mühendisi</li><li>Veri analisti (üretim)</li>
         </ul>
-        <h4 style="margin-top:14px">Lojistik</h4>
-        <ul>
-          <li>Çayırova, Kocaeli. Gebze ve Anadolu Yakası'na ulaşım uygun</li>
-          <li>Ofis, hibrit veya remote</li>
-          <li>Askerlik tamamlandı · İngilizce B1+</li>
+        <h4 style="margin-top:14px" data-i18n="rqLog">Lojistik</h4>
+        <ul data-i18n="rqLogList">
+          <li>Çayırova, Kocaeli. Gebze ve Anadolu Yakası'na ulaşım uygun</li><li>Ofis, hibrit veya remote</li><li>Askerlik tamamlandı · İngilizce B1+</li>
         </ul>
       </div>
       <div>
         <div class="figs">
-          <div><b>~%12</b><span>enerji faturası düşüşü</span></div>
-          <div><b>30+</b><span>makine tek ekranda</span></div>
-          <div><b>15+</b><span>lisanssız rapor kullanıcısı</span></div>
-          <div><b>gün→dk</b><span>teklif süresi</span></div>
+          <div><b>~%12</b><span data-i18n="rqF1">enerji faturası düşüşü</span></div>
+          <div><b>30+</b><span data-i18n="rqF2">makine tek ekranda</span></div>
+          <div><b>15+</b><span data-i18n="rqF3">lisanssız rapor kullanıcısı</span></div>
+          <div><b data-i18n="fig4b">gün→dk</b><span data-i18n="rqF4">teklif süresi</span></div>
         </div>
-        <h4 style="margin-top:14px">En güçlü üç vaka</h4>
+        <h4 style="margin-top:14px" data-i18n="rqTop">En güçlü üç vaka</h4>
         <div class="rq__proj" id="rqProj"></div>
       </div>
     </div>
     <div class="rq__act">
-      <a class="btn" href="cv/Berk_Yildirim_CV_TR.pdf" download>CV (TR)</a>
-      <a class="btn btn--ghost" href="cv/Berk_Yildirim_CV_EN.pdf" download>CV (EN)</a>
-      <a class="btn btn--ghost" href="mailto:berk.yldrm.41@gmail.com">E-posta</a>
-      <button class="btn btn--ghost" type="button" id="rqCopy">Linki kopyala</button>
+      <a class="btn" href="cv/Berk_Yildirim_CV_TR.pdf" data-cv download>CV (TR)</a>
+      <a class="btn btn--ghost" href="cv/Berk_Yildirim_CV_EN.pdf" data-cv-alt download>CV (EN)</a>
+      <a class="btn btn--ghost" href="mailto:berk.yldrm.41@gmail.com" data-i18n="email">E-posta</a>
+      <button class="btn btn--ghost" type="button" id="rqCopy" data-i18n="copy">Linki kopyala</button>
     </div>
   </dialog>
 
   <dialog class="modal" id="caseModal" aria-labelledby="caseTitle">
-    <button class="modal__x" data-close aria-label="Kapat">×</button>
+    <button class="modal__x" data-close aria-label="×">×</button>
     <div id="caseBody"></div>
   </dialog>
   <dialog class="lightbox" id="lightbox">
-    <button class="modal__x" data-close aria-label="Kapat">×</button>
+    <button class="modal__x" data-close aria-label="×">×</button>
     <img id="lbImg" alt="">
     <p id="lbCap"></p>
   </dialog>
   <div class="toasts" id="toasts" aria-live="polite"></div>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/content.js"></script>
+  <script src="assets/js/content.en.js"></script>
   <script src="assets/js/scada-data.js"></script>
   <script src="assets/js/scada.js"></script>
   <script src="assets/js/main.js"></script>

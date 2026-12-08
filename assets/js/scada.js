@@ -9,14 +9,33 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
   const ri = (a, b) => Math.floor(rnd(a, b + 1));
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  const fmt = (n) => Math.round(n).toLocaleString("tr-TR");
+  const EN = window.LANG === "en";
+  const L = (tr, en) => (EN ? en : tr);
+  const fmt = (n) => Math.round(n).toLocaleString(EN ? "en-US" : "tr-TR");
+  // display translations (data stays Turkish, as in the ERP)
+  const FN = { "Mekanik Arıza": "Mechanical fault", "Malzeme Bekleme": "Waiting for material", "Elektrik Arızası": "Electrical fault",
+    "Sac Sıkışması": "Sheet jam", "Kalite Duruşu": "Quality stop", "Hidrolik Kaçak": "Hydraulic leak", "Personel Yetersizliği": "Staff shortage",
+    "Enerji Kesintisi": "Power outage", "Kalıp Değişimi": "Die change", "Ayar / Numune Onayı": "Setup / sample approval",
+    "Planlı Bakım": "Planned maintenance", "Vardiya Devri": "Shift handover" };
+  const tf = (x) => (EN && FN[x]) || x;
+  const WORDS = [["YARI OTOMATİK", "SEMI-AUTO"], ["OTOMATİK", "AUTOMATIC"], ["MONTAJ HATTI", "ASSEMBLY LINE"], ["KESİM HATTI", "CUTTING LINE"],
+    ["PVC KAPLAMA HATTI", "PVC COATING LINE"], ["OFSET BASKI", "OFFSET PRESS"], ["DİJİTAL BASKI", "DIGITAL PRINT"], ["MANUEL SARIM", "MANUAL WRAP"],
+    ["EKSANTRİK", "ECCENTRIC"], ["DERİN ÇEKME", "DEEP DRAW"], ["ÇOK KADEMELİ", "PROGRESSIVE"], ["SIVAMA", "DRAWING"], ["KAPAK", "LID"],
+    ["DİP", "BOTTOM"], ["KULP", "HANDLE"], ["HALKA", "RING"], ["GİYOTİN", "GUILLOTINE"], ["DİLİMLEME", "SLITTING"], ["KÖŞE KESME", "CORNER CUT"],
+    ["ÖZEL ŞEKİL", "SPECIAL SHAPE"], ["RENK", "COLOUR"], ["VERNİK", "VARNISH"], ["PRES", "PRESS"],
+    ["YUVARLAK-SIVAMA KUTU", "ROUND DRAWN TIN"], ["KOSELI SIVAMA KUTU", "CORNERED DRAWN TIN"], ["YUVARLAK KUTU", "ROUND TIN"], ["KARE KUTU", "SQUARE TIN"],
+    ["DIKDORTGEN KUTU", "RECTANGULAR TIN"], ["OVAL KUTU", "OVAL TIN"], ["ALTIGEN KUTU", "HEXAGONAL TIN"], ["SEKIZGEN KUTU", "OCTAGONAL TIN"],
+    ["SEKILLI KUTU", "SHAPED TIN"], ["KALP KUTU", "HEART TIN"], ["TEL MEKANIZMALI KUTU", "WIRE-HINGED TIN"], ["PLAKA-BARDAK ALTI", "COASTER PLATE"],
+    ["SADECE DIP", "BOTTOM ONLY"], ["SADECE KAPAK", "LID ONLY"], ["TEPSI", "TRAY"], ["VERNIKLI", "VARNISHED"], ["LITOGRAFI", "LITHO"],
+    ["HAM TENEKE", "PLAIN TINPLATE"], ["MAT LAK", "MATT LACQUER"], ["PARÇA", "PC"]];
+  const tn = (x) => { if (!EN) return x; let y = x; for (const [a, b] of WORDS) y = y.split(a).join(b); return y; };
   const pct = (x) => (isFinite(x) ? Math.round(x * 100) : 0) + "%";
 
   const ST = {
-    RUN:   { ad: "Çalışıyor", renk: "#22c55e" },
-    FAULT: { ad: "Arıza / Duruş", renk: "#ef4444" },
-    SETUP: { ad: "Ayar / Kalıp", renk: "#f59e0b" },
-    IDLE:  { ad: "Boşta", renk: "#64748b" }
+    RUN:   { ad: L("Çalışıyor", "Running"), renk: "#22c55e" },
+    FAULT: { ad: L("Arıza / Duruş", "Fault / stop"), renk: "#ef4444" },
+    SETUP: { ad: L("Ayar / Kalıp", "Setup / die"), renk: "#f59e0b" },
+    IDLE:  { ad: L("Boşta", "Idle"), renk: "#64748b" }
   };
   // ideal output per minute, order quantity range
   const IST = {
@@ -39,9 +58,9 @@
 
   // ---------- floor layouts (viewBox 1000 x 600) ----------
   const FLOORS = [
-    { id: "zemin", ad: "Zemin Kat", alt: "Pres & Kesim" },
-    { id: "kat1", ad: "1. Kat", alt: "Matbaa & Dijital" },
-    { id: "kat2", ad: "2. Kat", alt: "Montaj" }
+    { id: "zemin", ad: L("Zemin Kat", "Ground floor"), alt: L("Pres & Kesim", "Press & cutting") },
+    { id: "kat1", ad: L("1. Kat", "1st floor"), alt: L("Matbaa & Dijital", "Print & digital") },
+    { id: "kat2", ad: L("2. Kat", "2nd floor"), alt: L("Montaj", "Assembly") }
   ];
   const pos = {};
   (function layout() {
@@ -129,27 +148,27 @@
         s.made += n; s.good += n - sc; s.scrap += sc;
         hb.good += n - sc; hb.scrap += sc;
         if (m.job.done >= m.job.hedef) {
-          event(m, "ok", `${m.kod} · ${m.job.no} tamamlandı (${fmt(m.job.done)} adet)`);
+          event(m, "ok", `${m.kod} · ${m.job.no} ${L("tamamlandı", "completed")} (${fmt(m.job.done)} ${L("adet", "pcs")})`);
           m.job = null;
           setState(m, "SETUP", ri(12, 45), "Kalıp Değişimi");
-          event(m, "s", `${m.kod} · kalıp değişimi başladı`);
+          event(m, "s", `${m.kod} · ${L("kalıp değişimi başladı", "die change started")}`);
         } else if (Math.random() < 0.003) {
           const f = pickFault();
           setState(m, "FAULT", ri(5, 35), f);
-          event(m, "f", `${m.kod} · ${f}`);
+          event(m, "f", `${m.kod} · ${tf(f)}`);
           if (!warm) newFaults.push(m);
         } else if (Math.random() < 0.0006) {
           setState(m, "IDLE", ri(20, 70), pick(IDLE_TYPES));
-          event(m, "s", `${m.kod} · ${m.reason}`);
+          event(m, "s", `${m.kod} · ${tf(m.reason)}`);
         }
       } else {
         if (m.st === "FAULT") s.down++; else if (m.st === "SETUP") s.setup++;
         if (--m.left <= 0) {
           const dur = t - m.since;
-          if (m.st === "FAULT") event(m, "ok", `${m.kod} · ${m.reason} giderildi (${dur} dk)`);
+          if (m.st === "FAULT") event(m, "ok", `${m.kod} · ${tf(m.reason)} ${L("giderildi", "cleared")} (${dur} ${L("dk", "min")})`);
           if (!m.job) newJob(m);
-          if (m.st === "IDLE") { setState(m, "SETUP", ri(8, 25), "Ayar / Numune Onayı"); event(m, "s", `${m.kod} · ayar / numune onayı`); }
-          else { setState(m, "RUN", 0); event(m, "ok", `${m.kod} · üretimde · ${m.job.no}`); }
+          if (m.st === "IDLE") { setState(m, "SETUP", ri(8, 25), "Ayar / Numune Onayı"); event(m, "s", `${m.kod} · ${L("ayar / numune onayı", "setup / sample approval")}`); }
+          else { setState(m, "RUN", 0); event(m, "ok", `${m.kod} · ${L("üretimde", "producing")} · ${m.job.no}`); }
         }
       }
     }
@@ -178,20 +197,20 @@
     let deco = "";
     if (fid === "zemin") {
       deco = `<line x1="24" y1="462" x2="976" y2="462" stroke="#2c3e58" stroke-width="3"/>
-        <text x="455" y="250" class="cor" transform="rotate(-90 455 250)">ANA KORİDOR</text>
-        <text x="675" y="250" class="cor" transform="rotate(-90 675 250)">SERVİS KORİDORU</text>
+        <text x="455" y="250" class="cor" transform="rotate(-90 455 250)">${L("ANA KORİDOR", "MAIN AISLE")}</text>
+        <text x="675" y="250" class="cor" transform="rotate(-90 675 250)">${L("SERVİS KORİDORU", "SERVICE AISLE")}</text>
         <text x="938" y="452" class="area" text-anchor="middle">PVC</text>
-        <text x="935" y="540" class="area" text-anchor="middle">KESİM</text><text x="935" y="556" class="area" text-anchor="middle">BÖLÜMÜ</text>`;
+        <text x="935" y="540" class="area" text-anchor="middle">${L("KESİM", "CUTTING")}</text><text x="935" y="556" class="area" text-anchor="middle">${L("BÖLÜMÜ", "AREA")}</text>`;
     } else if (fid === "kat1") {
       deco = `<line x1="670" y1="24" x2="670" y2="576" stroke="#2c3e58" stroke-width="3"/>
-        <text x="350" y="500" class="area" text-anchor="middle">OFSET BASKI · KURUTMA FIRINLARI</text>
-        <text x="820" y="420" class="area" text-anchor="middle">DİJİTAL BASKI</text>
-        <rect x="700" y="450" width="240" height="100" rx="4" class="zone"/><text x="820" y="505" class="area" text-anchor="middle">MÜREKKEP · LAK DEPO</text>`;
+        <text x="350" y="500" class="area" text-anchor="middle">${L("OFSET BASKI · KURUTMA FIRINLARI", "OFFSET PRINT · DRYING OVENS")}</text>
+        <text x="820" y="420" class="area" text-anchor="middle">${L("DİJİTAL BASKI", "DIGITAL PRINT")}</text>
+        <rect x="700" y="450" width="240" height="100" rx="4" class="zone"/><text x="820" y="505" class="area" text-anchor="middle">${L("MÜREKKEP · LAK DEPO", "INK · LACQUER STORE")}</text>`;
     } else {
-      deco = `<text x="500" y="303" class="cor" text-anchor="middle">MONTAJ KORİDORU · PAKETLEME ÇIKIŞI →</text>`;
+      deco = `<text x="500" y="303" class="cor" text-anchor="middle">${L("MONTAJ KORİDORU · PAKETLEME ÇIKIŞI →", "ASSEMBLY AISLE · PACKING EXIT →")}</text>`;
     }
     const fl = FLOORS.find((f) => f.id === fid);
-    return `<svg viewBox="0 0 1000 600" role="img" aria-label="${fl.ad} yerleşim planı">
+    return `<svg viewBox="0 0 1000 600" role="img" aria-label="${fl.ad} ${L("yerleşim planı", "floor plan")}">
       <style>
         .cor{fill:#3b5272;font:700 15px var(--font);letter-spacing:.18em}
         .area{fill:#4d6587;font:600 12px var(--font);letter-spacing:.12em}
@@ -202,14 +221,14 @@
       <rect x="20" y="20" width="960" height="560" fill="#0b1422" stroke="#3a4f6e" stroke-width="5"/>
       <path d="${crosses.join("")}" stroke="#18263a" stroke-width="1.2"/>
       ${deco}
-      <text x="30" y="595" class="area" style="font-size:10px">TEST FİRMA A.Ş. · ${fl.ad.toUpperCase()} · ${fl.alt.toUpperCase()} · KURGUSAL ÇİZİM</text>
+      <text x="30" y="595" class="area" style="font-size:10px">TEST FİRMA A.Ş. · ${fl.ad.toUpperCase()} · ${fl.alt.toUpperCase()} · ${L("KURGUSAL ÇİZİM", "FICTIONAL DRAWING")}</text>
       ${ms.map((m) => {
         const cx = m.w / 2;
         const ly = m.v ? m.h / 2 - 4 : m.h / 2 - 2;
         const lbl = m.v ? `<text class="lbl" x="${cx}" y="${ly}" text-anchor="middle" transform="rotate(-90 ${cx} ${ly})">${m.kod}</text>`
           : `<text class="lbl" x="${cx}" y="${ly}" text-anchor="middle">${m.kod}</text>
              <text class="sub" x="${cx}" y="${ly + 15}" text-anchor="middle" data-sub></text>`;
-        return `<g class="m" data-k="${m.kod}" transform="translate(${m.x} ${m.y})" tabindex="0" role="button" aria-label="${esc(m.ad)}">
+        return `<g class="m" data-k="${m.kod}" transform="translate(${m.x} ${m.y})" tabindex="0" role="button" aria-label="${esc(tn(m.ad))}">
           <rect class="body" width="${m.w}" height="${m.h}" rx="6" stroke-width="1.4"/>
           <rect class="stripe" width="${m.w}" height="5" rx="2"/>
           ${lbl}
@@ -237,8 +256,8 @@
       const prog = m.job ? Math.min(1, m.job.done / m.job.hedef) : 0;
       g.querySelector("[data-prog]").setAttribute("width", ((m.w - 16) * prog).toFixed(1));
       const sub = g.querySelector("[data-sub]");
-      if (sub) sub.textContent = m.st === "RUN" ? `%${Math.round(prog * 100)} · OEE ${pct(oee(m).O)}`
-        : m.st === "FAULT" ? `${t - m.since} dk duruş` : m.st === "SETUP" ? "ayar" : "boşta";
+      if (sub) sub.textContent = m.st === "RUN" ? `${L("%" + Math.round(prog * 100), Math.round(prog * 100) + "%")} · OEE ${pct(oee(m).O)}`
+        : m.st === "FAULT" ? `${t - m.since} ${L("dk duruş", "min down")}` : m.st === "SETUP" ? L("ayar", "setup") : L("boşta", "idle");
     });
   }
 
@@ -247,7 +266,7 @@
       const ms = M.filter((m) => m.f === f.id);
       const nf = ms.filter((m) => m.st === "FAULT").length;
       return `<button role="tab" data-f="${f.id}" class="${f.id === floor ? "is-on" : ""}" aria-selected="${f.id === floor}">
-        ${f.ad} · ${f.alt}<small>${ms.length} makine</small>${nf ? ` <span style="color:#fca5a5">● ${nf}</span>` : ""}</button>`;
+        ${f.ad} · ${f.alt}<small>${ms.length} ${L("makine", "machines")}</small>${nf ? ` <span style="color:#fca5a5">● ${nf}</span>` : ""}</button>`;
     }).join("");
   }
 
@@ -266,8 +285,8 @@
     for (let i = h - 11; i <= h; i++) if (hourly[i]) { g += hourly[i].good; sc += hourly[i].scrap; }
     const k = (lab, val, col) => `<div class="kpi"><span>${col ? `<i style="background:${col}"></i>` : ""}${lab}</span><b>${val}</b></div>`;
     $("scKpis").innerHTML =
-      k("Çalışan", cnt.RUN, ST.RUN.renk) + k("Arıza", cnt.FAULT, ST.FAULT.renk) + k("Ayar / kalıp", cnt.SETUP, ST.SETUP.renk) +
-      k("Boşta", cnt.IDLE, ST.IDLE.renk) + k("Ort. OEE", pct(avgO)) + k("Üretim (12 sa)", fmt(g)) + k("Fire oranı", (g + sc ? (sc / (g + sc) * 100).toFixed(1) : "0") + "%");
+      k(L("Çalışan", "Running"), cnt.RUN, ST.RUN.renk) + k(L("Arıza", "Faults"), cnt.FAULT, ST.FAULT.renk) + k(L("Ayar / kalıp", "Setup / die"), cnt.SETUP, ST.SETUP.renk) +
+      k(L("Boşta", "Idle"), cnt.IDLE, ST.IDLE.renk) + k(L("Ort. OEE", "Avg. OEE"), pct(avgO)) + k(L("Üretim (12 sa)", "Output (12 h)"), fmt(g)) + k(L("Fire oranı", "Scrap rate"), (g + sc ? (sc / (g + sc) * 100).toFixed(1) : "0") + "%");
   }
 
   function renderHourly() {
@@ -277,44 +296,44 @@
     const w = 600 / 12;
     $("scHourly").innerHTML = bars.map(([i, v], j) => {
       const bh = (v / max) * 68, x = j * w + 4, lab = String(new Date(i * 3600e3).getHours()).padStart(2, "0");
-      return `<rect x="${x}" y="${72 - bh}" width="${w - 8}" height="${bh}" rx="3" fill="${j === 11 ? "#e8a33d" : "#3b82f6"}" opacity="${j === 11 ? 1 : 0.75}"><title>${lab}:00 · ${fmt(v)} adet</title></rect>
+      return `<rect x="${x}" y="${72 - bh}" width="${w - 8}" height="${bh}" rx="3" fill="${j === 11 ? "#e8a33d" : "#3b82f6"}" opacity="${j === 11 ? 1 : 0.75}"><title>${lab}:00 · ${fmt(v)} ${L("adet", "pcs")}</title></rect>
         <text x="${x + (w - 8) / 2}" y="86" text-anchor="middle" fill="#93a3b8" style="font:10px var(--mono)">${lab}</text>`;
     }).join("");
-    $("scHourlyTotal").textContent = "toplam " + fmt(tot);
+    $("scHourlyTotal").textContent = L("toplam ", "total ") + fmt(tot);
   }
 
   function renderFaults() {
     const fs = M.filter((m) => m.st === "FAULT").sort((a, b) => a.since - b.since);
     $("scFaults").innerHTML = fs.length ? fs.map((m) =>
-      `<li data-k="${m.kod}"><span><b>${m.kod}</b> ${esc(m.reason)}</span><span>${t - m.since} dk</span></li>`).join("")
-      : '<li class="empty">Aktif arıza yok</li>';
+      `<li data-k="${m.kod}"><span><b>${m.kod}</b> ${esc(tf(m.reason))}</span><span>${t - m.since} ${L("dk", "min")}</span></li>`).join("")
+      : `<li class="empty">${L("Aktif arıza yok", "No active faults")}</li>`;
   }
 
   function renderLog() {
     $("scLog").innerHTML = log.length ? log.slice(0, 25).map((e) =>
-      `<li class="${e.cls}"><time>${hhmm(new Date(T0 + e.t * 60e3))}</time>${esc(e.text)}</li>`).join("") : '<li class="empty">Henüz olay yok</li>';
+      `<li class="${e.cls}"><time>${hhmm(new Date(T0 + e.t * 60e3))}</time>${esc(e.text)}</li>`).join("") : `<li class="empty">${L("Henüz olay yok", "No events yet")}</li>`;
   }
 
   function renderDetail() {
     const box = $("scDetail");
-    if (!sel) { box.innerHTML = '<p class="muted">Ayrıntı için plandaki bir makineye tıklayın.</p>'; return; }
+    if (!sel) { box.innerHTML = `<p class="muted">${L("Ayrıntı için plandaki bir makineye tıklayın.", "Click a machine on the plan for details.")}</p>`; return; }
     const m = byKod[sel], o = oee(m), st = ST[m.st];
     const prog = m.job ? Math.min(1, m.job.done / m.job.hedef) : 0;
     const row = (l, v, c) => `<span>${l}</span><div class="bar"><i style="width:${Math.round(v * 100)}%;background:${c}"></i></div><b>${pct(v)}</b>`;
     box.innerHTML = `<div class="det">
-      <div class="det__h"><div><h3>${m.kod}</h3><small>${esc(m.ad)}</small></div>
+      <div class="det__h"><div><h3>${m.kod}</h3><small>${esc(tn(m.ad))}</small></div>
         <span class="badge" style="background:${st.renk}">${st.ad.toUpperCase()}</span></div>
       <dl>
-        <dt>Durum</dt><dd>${m.reason ? esc(m.reason) + " · " : ""}${t - m.since} dk</dd>
-        <dt>İş emri</dt><dd>${m.job ? m.job.no : "—"}</dd>
-        <dt>Ürün</dt><dd>${m.job ? esc(m.job.urun) : "—"}</dd>
-        <dt>İlerleme</dt><dd>${m.job ? `${fmt(m.job.done)} / ${fmt(m.job.hedef)}` : "—"}</dd>
-        <dt>Fire</dt><dd>${m.job ? fmt(m.job.fire) + " adet" : "—"}</dd>
-        <dt>Çalışan</dt><dd>${m.kisi} kişi</dd>
+        <dt>${L("Durum", "Status")}</dt><dd>${m.reason ? esc(tf(m.reason)) + " · " : ""}${t - m.since} ${L("dk", "min")}</dd>
+        <dt>${L("İş emri", "Work order")}</dt><dd>${m.job ? m.job.no : "—"}</dd>
+        <dt>${L("Ürün", "Product")}</dt><dd>${m.job ? esc(tn(m.job.urun)) : "—"}</dd>
+        <dt>${L("İlerleme", "Progress")}</dt><dd>${m.job ? `${fmt(m.job.done)} / ${fmt(m.job.hedef)}` : "—"}</dd>
+        <dt>${L("Fire", "Scrap")}</dt><dd>${m.job ? fmt(m.job.fire) + L(" adet", " pcs") : "—"}</dd>
+        <dt>${L("Çalışan", "Crew")}</dt><dd>${m.kisi} ${L("kişi", "people")}</dd>
       </dl>
       <div class="bar"><i style="width:${Math.round(prog * 100)}%;background:#93c5fd"></i></div>
-      <div class="oee">${row("Kullanılabilirlik", o.A, "#38bdf8")}${row("Performans", o.P, "#a78bfa")}${row("Kalite", o.Q, "#34d399")}${row("OEE", o.O, "#e8a33d")}</div>
-      <h4 style="margin-top:12px">Son olaylar</h4>
+      <div class="oee">${row(L("Kullanılabilirlik", "Availability"), o.A, "#38bdf8")}${row(L("Performans", "Performance"), o.P, "#a78bfa")}${row(L("Kalite", "Quality"), o.Q, "#34d399")}${row("OEE", o.O, "#e8a33d")}</div>
+      <h4 style="margin-top:12px">${L("Son olaylar", "Recent events")}</h4>
       <ul class="log">${m.ev.map((e) => `<li class="${e.cls}"><time>${hhmm(new Date(T0 + e.t * 60e3))}</time>${esc(e.text.replace(m.kod + " · ", ""))}</li>`).join("") || '<li class="empty">—</li>'}</ul>
     </div>`;
   }
@@ -323,11 +342,11 @@
     const o = oee(m), st = ST[m.st];
     const prog = m.job ? Math.min(1, m.job.done / m.job.hedef) : 0;
     tip.innerHTML = `<h5>${m.kod} <span style="color:${st.renk}">● ${st.ad}</span></h5>
-      <div style="display:block;color:#93a3b8;margin-bottom:6px">${esc(m.ad)}</div>
-      ${m.job ? `<div><span>İş emri</span>${m.job.no}</div><div><span>Ürün</span></div><div style="display:block;color:#fff;margin-bottom:4px">${esc(m.job.urun)}</div>
-      <div><span>İlerleme</span>${fmt(m.job.done)} / ${fmt(m.job.hedef)} (%${Math.round(prog * 100)})</div>` : ""}
-      ${m.reason ? `<div><span>Sebep</span>${esc(m.reason)}</div>` : ""}
-      <div><span>Süre</span>${t - m.since} dk</div><div><span>OEE</span>${pct(o.O)}</div>`;
+      <div style="display:block;color:#93a3b8;margin-bottom:6px">${esc(tn(m.ad))}</div>
+      ${m.job ? `<div><span>${L("İş emri", "Work order")}</span>${m.job.no}</div><div><span>${L("Ürün", "Product")}</span></div><div style="display:block;color:#fff;margin-bottom:4px">${esc(tn(m.job.urun))}</div>
+      <div><span>${L("İlerleme", "Progress")}</span>${fmt(m.job.done)} / ${fmt(m.job.hedef)} (${L("%" + Math.round(prog * 100), Math.round(prog * 100) + "%")})</div>` : ""}
+      ${m.reason ? `<div><span>${L("Sebep", "Reason")}</span>${esc(tf(m.reason))}</div>` : ""}
+      <div><span>${L("Süre", "Duration")}</span>${t - m.since} ${L("dk", "min")}</div><div><span>OEE</span>${pct(o.O)}</div>`;
     tip.hidden = false;
     const rr = root.getBoundingClientRect();
     let x = cx - rr.left + 14, y = cy - rr.top + 14;
@@ -380,7 +399,7 @@
   pauseBtn.addEventListener("click", () => {
     paused = !paused;
     pauseBtn.textContent = paused ? "▶" : "❚❚";
-    pauseBtn.setAttribute("aria-label", paused ? "Devam et" : "Duraklat");
+    pauseBtn.setAttribute("aria-label", paused ? L("Devam et", "Resume") : L("Duraklat", "Pause"));
   });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { rootMargin: "200px" }).observe(root);
@@ -399,14 +418,14 @@
     if (!pool.length) return null;
     const m = pick(pool), f = pickFault();
     setState(m, "FAULT", ri(15, 30), f);
-    event(m, "f", `${m.kod} · ${f} (tetiklendi)`);
+    event(m, "f", `${m.kod} · ${tf(f)} (${L("tetiklendi", "triggered")})`);
     renderAll();
     faultSubs.forEach((fn) => fn(m, true));
     tickers.forEach((fn) => fn());
     return m;
   }
   window.SCADA = {
-    M, ST, oee, select, injectFault,
+    M, ST, oee, select, injectFault, tf, tn, hourly, hourIdx, log, now: () => t, T0,
     isVisible: () => visible,
     onTick: (fn) => tickers.push(fn),
     onFault: (fn) => faultSubs.push(fn),
