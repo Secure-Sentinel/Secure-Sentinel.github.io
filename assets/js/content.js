@@ -19,7 +19,7 @@ window.CONTENT = {
       metric: "Teklif süresi: gün → dakika",
       tags: ["Ürün sahipliği", "Maliyet modeli", "Supabase", "Vercel"],
       problem: "Her müşteri için teklif elle hazırlanıyordu: uzun sürüyor, kişiden kişiye fark ediyor ve hataya açık oluyordu.",
-      approach: "4 aylık projede tüm kalıpların ölçü, hacim ve birim ağırlık bilgilerini; renk, kabartma ve opsiyonlar dahil maliyeti etkileyen her parametreyi tek tek modelleyip sisteme entegre ettim.",
+      approach: "Tüm kalıpların ölçü, hacim ve birim ağırlık bilgilerini; renk, kabartma ve opsiyonlar dahil maliyeti etkileyen her parametreyi tek tek modelleyip sisteme entegre ettim.",
       role: "Ürün sahibi: maliyet modelini, iş kurallarını ve kabul kriterlerini ben tanımladım, geliştirme sürecini yönettim. Kodu ben yazmadım.",
       result: "Teklifler artık dakikalar içinde ve sapma olmadan hazırlanıyor. Satış ekibi standart araç olarak kullanıyor, yönetimden olumlu geri bildirim aldı."
     },
@@ -43,7 +43,7 @@ window.CONTENT = {
       problem: "Sorgular onlarca Excel dosyasına dağılmıştı, raporlar açılmıyordu ve sunucu sık sık yanıt veremiyordu.",
       approach: "Tüm departmanların süreçlerini ve veri ihtiyaçlarını çıkardım. Bulut lisansı yerine şirket içi Power BI Report Server kurup sorguları yıldız şemalı modellere taşıdım.",
       role: "İhtiyaç analizi, sunucu kurulumu, veri modeli ve raporların tamamı.",
-      result: "Yönetim dahil 15+ kullanıcı tek kaynaktan raporlara erişiyor. 130+ DAX ölçüsü var, lisans maliyeti sıfır."
+      result: "Yönetim dahil 15+ kullanıcı tek kaynaktan raporlara erişiyor. Lisans maliyeti sıfır."
     },
     {
       id: "firetakip", cat: "dijital", ico: "🗂️", where: "Metal ambalaj üreticisi",
@@ -165,7 +165,7 @@ window.CONTENT = {
   ],
 
   skills: [
-    ["Veri & Raporlama", ["SQL / T-SQL", "SQL Server", "Power BI", "DAX", "Power Query", "Report Server (SSRS tabanlı)", "Yıldız şema", "ETL", "İleri Excel"]],
+    ["Veri & Raporlama", ["SQL / T-SQL", "SQL Server", "Power BI", "DAX", "Power Query", "Report Server (SSRS tabanlı)", "Yıldız şema", "ETL", "Excel"]],
     ["ERP & Üretim", ["Netsis ERP", "SAP veri entegrasyonu", "PLC / RS232 veri toplama", "HMI", "SCADA tarzı izleme", "İş emri & arıza takibi", "Endüstri 4.0"]],
     ["Dijitalleşme", ["Süreç haritalama", "Ürün sahipliği", "AI destekli geliştirme", "Prompt engineering", "Power Automate", "Python otomasyonu", "Git / GitHub"]],
     ["Endüstri Mühendisliği", ["Fire & kayıp analizi", "Enerji verimliliği", "Maliyet & fiyatlandırma", "ABC / Pareto", "Kök neden analizi", "İSG risk analizi"]],

@@ -198,6 +198,9 @@ FROM   c;`,
     if (!modal.open) modal.showModal();
   }
   modal.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) openCase(b.dataset.go); });
+  // deep links from the CV: #vaka-<id> opens that case
+  const fromHash = () => { const m = location.hash.match(/^#vaka-([\w-]+)$/); if (m && C.cases.some((x) => x.id === m[1])) { $("#projeler").scrollIntoView(); openCase(m[1]); } };
+  window.addEventListener("hashchange", fromHash); setTimeout(fromHash, 60);
   modal.addEventListener("keydown", (e) => {
     if (e.key === "ArrowRight") openCase(C.cases[(curCase + 1) % C.cases.length].id);
     if (e.key === "ArrowLeft") openCase(C.cases[(curCase - 1 + C.cases.length) % C.cases.length].id);

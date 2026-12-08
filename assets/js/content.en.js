@@ -12,7 +12,7 @@ window.CONTENT_EN = {
       short: "I modeled the cost parameters of every mold; quotes that took days now take minutes.",
       metric: "Quote time: days → minutes", tags: ["Product ownership", "Cost model", "Supabase", "Vercel"],
       problem: "Every customer quote was prepared by hand: slow, different from person to person and error-prone.",
-      approach: "In a 4-month project I modeled every mold's dimensions, volume and unit weight, plus every cost driver including colour, embossing and options, and integrated them into the system.",
+      approach: "I modeled every mold's dimensions, volume and unit weight, plus every cost driver including colour, embossing and options, and integrated them into the system.",
       role: "Product owner: I defined the cost model, business rules and acceptance criteria and managed development. I did not write the code.",
       result: "Quotes are now prepared in minutes, consistently. The sales team uses it as its standard tool and management gave positive feedback." },
     { id: "scada", cat: "veri", where: "Metal packaging manufacturer", title: "Production monitoring screen (SCADA-style)",
@@ -28,7 +28,7 @@ window.CONTENT_EN = {
       problem: "Queries were spread across dozens of Excel files, reports would not open and the server was often unresponsive.",
       approach: "I mapped every department's processes and data needs. Instead of cloud licenses, I set up an on-premise Power BI Report Server and moved the queries into star-schema models.",
       role: "Requirements analysis, server setup, data models and all of the reports.",
-      result: "15+ users, management included, use reports from a single source, with 130+ DAX measures and zero license cost." },
+      result: "15+ users, management included, use reports from a single source at zero license cost." },
     { id: "firetakip", cat: "dijital", where: "Metal packaging manufacturer", title: "Scrap tracking application",
       short: "An app that collects scattered Excel scrap records by line, machine and operator.",
       metric: "Single source · easy entry", tags: ["App development", "SQL", "AI-assisted development"],
@@ -113,7 +113,7 @@ window.CONTENT_EN = {
       imgs: [["01-kalip", "Mold analysis"], ["02-baskili-kalip", "Printed molds"], ["03-siparis-analizi", "Order analysis"]] }
   ],
   skills: [
-    ["Data & reporting", ["SQL / T-SQL", "SQL Server", "Power BI", "DAX", "Power Query", "Report Server (SSRS-based)", "Star schema", "ETL", "Advanced Excel"]],
+    ["Data & reporting", ["SQL / T-SQL", "SQL Server", "Power BI", "DAX", "Power Query", "Report Server (SSRS-based)", "Star schema", "ETL", "Excel"]],
     ["ERP & manufacturing", ["Netsis ERP", "SAP data integration", "PLC / RS232 data collection", "HMI", "SCADA-style monitoring", "Work order & fault tracking", "Industry 4.0"]],
     ["Digitalization", ["Process mapping", "Product ownership", "AI-assisted development", "Prompt engineering", "Power Automate", "Python automation", "Git / GitHub"]],
     ["Industrial engineering", ["Scrap & loss analysis", "Energy efficiency", "Cost & pricing", "ABC / Pareto", "Root cause analysis", "OHS risk analysis"]],
