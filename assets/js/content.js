@@ -135,6 +135,15 @@ window.CONTENT = {
     }
   ],
 
+  // "Fark ettik -> düzelttik" satırları (case: açılacak vaka)
+  fixes: [
+    { case: "enerji", a: "Enerji faturası çok yüksek, tüketimin kaynağı bilinmiyor", b: "Ocak tüketimi PLC'den SQL'e akıyor; arızalı bobin bulundu, fatura ~%12 düştü" },
+    { case: "rs", a: "Sorgular Excel'lere dağılmış, raporlar açılmıyor", b: "Şirket içi Report Server: 15+ kullanıcı tek kaynaktan, lisanssız" },
+    { case: "fiyat", a: "Teklif her seferinde elle hazırlanıyor, kişiye göre değişiyor", b: "Tüm maliyet parametreleri tek modelde; teklif dakikalar içinde hazır" },
+    { case: "scada", a: "Hangi makinenin ne çalıştığını görmek için sahaya inmek gerekiyor", b: "30+ makine kat planı üzerinde, sahadaki ekranlarda canlı" }
+  ],
+  featured: ["enerji", "fiyat", "scada"],
+
   portfolio: [
     { id: "01", name: "SCADA Üretim İzleme", folder: "01-scada-uretim-izleme", pages: 6, visuals: 156, measures: 16,
       desc: "Fabrika yerleşim planı üzerinde 48 makinenin anlık durumu: ne üretiyor, kaç kişiyle, hangi arızada.",

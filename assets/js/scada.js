@@ -80,6 +80,7 @@
   const hourly = {};                          // hourIndex -> {good, scrap}
   const log = [];
   let warm = true;
+  const newFaults = [];
 
   const simDate = () => new Date(T0 + t * 60e3);
   const hhmm = (d) => d.toTimeString().slice(0, 5);
@@ -136,6 +137,7 @@
           const f = pickFault();
           setState(m, "FAULT", ri(5, 35), f);
           event(m, "f", `${m.kod} · ${f}`);
+          if (!warm) newFaults.push(m);
         } else if (Math.random() < 0.0006) {
           setState(m, "IDLE", ri(20, 70), pick(IDLE_TYPES));
           event(m, "s", `${m.kod} · ${m.reason}`);
@@ -389,10 +391,34 @@
     renderKpis(); renderFloors(); renderFloor(); renderHourly(); renderFaults(); renderLog(); renderDetail();
   }
 
+  // ---------- public engine (hero strip, tour, toasts) ----------
+  const tickers = [], faultSubs = [];
+  function injectFault() {
+    let pool = M.filter((m) => m.f === floor && m.st === "RUN");
+    if (!pool.length) pool = M.filter((m) => m.st === "RUN");
+    if (!pool.length) return null;
+    const m = pick(pool), f = pickFault();
+    setState(m, "FAULT", ri(15, 30), f);
+    event(m, "f", `${m.kod} · ${f} (tetiklendi)`);
+    renderAll();
+    faultSubs.forEach((fn) => fn(m, true));
+    tickers.forEach((fn) => fn());
+    return m;
+  }
+  window.SCADA = {
+    M, ST, oee, select, injectFault,
+    isVisible: () => visible,
+    onTick: (fn) => tickers.push(fn),
+    onFault: (fn) => faultSubs.push(fn),
+    runFirstOnFloor: () => plan.querySelector(".m:not(.is-dim)")
+  };
+
   renderLegend(); drawFloor(); renderAll();
   setInterval(() => {
-    if (paused || document.hidden || !visible) return;
+    if (paused || document.hidden) return;
     for (let i = 0; i < speed; i++) step();
-    renderAll();
+    if (visible) renderAll();
+    tickers.forEach((fn) => fn());
+    while (newFaults.length) { const m = newFaults.shift(); faultSubs.forEach((fn) => fn(m, false)); }
   }, 1000);
 })();
