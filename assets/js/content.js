@@ -143,7 +143,7 @@ window.CONTENT = {
     { case: "scada", a: "Hangi makinenin ne çalıştığını görmek için sahaya inmek gerekiyor", b: "30+ makine kat planı üzerinde, sahadaki ekranlarda canlı" },
     { case: "fire", a: "Aynı fire sebepleri her hafta tekrar ediyor, kimse geçmişe bakmıyor", b: "Fire matrisi: bu hafta üretilecek ürünlerin geçmiş sebepleri toplantıya önceden geliyor" }
   ],
-  featured: ["enerji", "fiyat", "scada"],
+  featured: ["fire", "enerji", "fiyat", "scada"],
 
   portfolio: [
     { id: "01", name: "SCADA Üretim İzleme", folder: "01-scada-uretim-izleme", pages: 6, visuals: 156, measures: 16,

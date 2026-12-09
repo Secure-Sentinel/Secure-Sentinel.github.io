@@ -93,7 +93,7 @@ window.CONTENT_EN = {
     { case: "scada", a: "Walking the floor to see which machine is running what", b: "30+ machines on the floor plan, live on shop-floor screens" },
     { case: "fire", a: "The same scrap causes return every week; nobody looks back", b: "Scrap matrix: past causes of this week's products reach the meeting in advance" }
   ],
-  featured: ["enerji", "fiyat", "scada"],
+  featured: ["fire", "enerji", "fiyat", "scada"],
   portfolio: [
     { id: "01", name: "SCADA Production Monitoring", folder: "01-scada-uretim-izleme", pages: 6, visuals: 156, measures: 16,
       desc: "The live status of 48 machines on the factory layout: what they produce, with how many people, and which fault they are in.",

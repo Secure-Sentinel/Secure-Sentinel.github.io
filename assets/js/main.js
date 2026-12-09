@@ -315,7 +315,7 @@ ORDER  BY Saat DESC;`,
       $("#cBig").textContent = money.format(tot);
       $("#cA").style.width = (tot ? (a / tot) * 100 : 0) + "%";
       $("#cB").style.width = (tot ? (b / tot) * 100 : 0) + "%";
-      $("#cLeg").innerHTML = `<span><i style="background:var(--alarm)"></i>${EN ? "Scrap" : "Fire"} <b>${money.format(a)}</b></span><span><i style="background:var(--steel)"></i>${EN ? "Energy" : "Enerji"} <b>${money.format(b)}</b></span>`;
+      $("#cLeg").innerHTML = `<span><i style="background:var(--alarm)"></i>${EN ? "Scrap" : "Fire"} <b>${money.format(a)}</b></span><span><i style="background:var(--ink-2)"></i>${EN ? "Energy" : "Enerji"} <b>${money.format(b)}</b></span>`;
       const P = (x) => (EN ? num.format(x) + "%" : "%" + num.format(x));
       $("#cSum").innerHTML = `${EN ? "Scrap" : "Fire"}: ${num.format(val("prod"))} × ${money2.format(val("cost"))} × ${P(val("scrap"))} × ${P(val("red"))} × 12 = ${money.format(a)}<br>` +
         `${EN ? "Energy" : "Enerji"}: ${money.format(val("bill"))} × ${P(val("save"))} × 12 = ${money.format(b)}<br>` +
@@ -392,7 +392,7 @@ ORDER  BY Saat DESC;`,
     }, { passive: false });
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (e.isIntersecting) dots.forEach((d, i) => d.classList.toggle("is-on", secs[i] === e.target));
+        if (e.isIntersecting) { dots.forEach((d, i) => d.classList.toggle("is-on", secs[i] === e.target)); $$("#navlinks a[href^='#']").forEach((a) => a.classList.toggle("is-on", a.getAttribute("href") === "#" + e.target.id)); }
       }), { rootMargin: "-45% 0px -45% 0px" });
       secs.forEach((s) => io.observe(s));
     }

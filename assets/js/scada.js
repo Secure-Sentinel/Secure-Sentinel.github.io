@@ -196,13 +196,13 @@
     for (let x = 60; x < 960; x += 60) for (let y = 50; y < 580; y += 60) crosses.push(`M${x - 3} ${y}h6M${x} ${y - 3}v6`);
     let deco = "";
     if (fid === "zemin") {
-      deco = `<line x1="24" y1="462" x2="976" y2="462" stroke="#2c3e58" stroke-width="3"/>
+      deco = `<line x1="24" y1="462" x2="976" y2="462" stroke="#2c2f34" stroke-width="3"/>
         <text x="455" y="250" class="cor" transform="rotate(-90 455 250)">${L("ANA KORİDOR", "MAIN AISLE")}</text>
         <text x="675" y="250" class="cor" transform="rotate(-90 675 250)">${L("SERVİS KORİDORU", "SERVICE AISLE")}</text>
         <text x="938" y="452" class="area" text-anchor="middle">PVC</text>
         <text x="935" y="540" class="area" text-anchor="middle">${L("KESİM", "CUTTING")}</text><text x="935" y="556" class="area" text-anchor="middle">${L("BÖLÜMÜ", "AREA")}</text>`;
     } else if (fid === "kat1") {
-      deco = `<line x1="670" y1="24" x2="670" y2="576" stroke="#2c3e58" stroke-width="3"/>
+      deco = `<line x1="670" y1="24" x2="670" y2="576" stroke="#2c2f34" stroke-width="3"/>
         <text x="350" y="500" class="area" text-anchor="middle">${L("OFSET BASKI · KURUTMA FIRINLARI", "OFFSET PRINT · DRYING OVENS")}</text>
         <text x="820" y="420" class="area" text-anchor="middle">${L("DİJİTAL BASKI", "DIGITAL PRINT")}</text>
         <rect x="700" y="450" width="240" height="100" rx="4" class="zone"/><text x="820" y="505" class="area" text-anchor="middle">${L("MÜREKKEP · LAK DEPO", "INK · LACQUER STORE")}</text>`;
@@ -212,14 +212,14 @@
     const fl = FLOORS.find((f) => f.id === fid);
     return `<svg viewBox="0 0 1000 600" role="img" aria-label="${fl.ad} ${L("yerleşim planı", "floor plan")}">
       <style>
-        .cor{fill:#3b5272;font:700 15px var(--font);letter-spacing:.18em}
-        .area{fill:#4d6587;font:600 12px var(--font);letter-spacing:.12em}
-        .zone{fill:none;stroke:#2c3e58;stroke-dasharray:5 5}
+        .cor{fill:#4b5058;font:700 15px var(--font);letter-spacing:.18em}
+        .area{fill:#5e646d;font:600 12px var(--font);letter-spacing:.12em}
+        .zone{fill:none;stroke:#2c2f34;stroke-dasharray:5 5}
         .lbl{fill:#fff;font:700 13px var(--font)}
         .sub{fill:#cbd5e1;font:500 11px var(--mono)}
       </style>
-      <rect x="20" y="20" width="960" height="560" fill="#0b1422" stroke="#3a4f6e" stroke-width="5"/>
-      <path d="${crosses.join("")}" stroke="#18263a" stroke-width="1.2"/>
+      <rect x="20" y="20" width="960" height="560" fill="#0f1012" stroke="#3d4148" stroke-width="5"/>
+      <path d="${crosses.join("")}" stroke="#1a1b1e" stroke-width="1.2"/>
       ${deco}
       <text x="30" y="595" class="area" style="font-size:10px">TEST FİRMA A.Ş. · ${fl.ad.toUpperCase()} · ${fl.alt.toUpperCase()} · ${L("KURGUSAL ÇİZİM", "FICTIONAL DRAWING")}</text>
       ${ms.map((m) => {
@@ -232,8 +232,8 @@
           <rect class="body" width="${m.w}" height="${m.h}" rx="6" stroke-width="1.4"/>
           <rect class="stripe" width="${m.w}" height="5" rx="2"/>
           ${lbl}
-          <rect x="8" y="${m.h - 11}" width="${m.w - 16}" height="5" rx="2.5" fill="#0a121e"/>
-          <rect x="8" y="${m.h - 11}" width="0" height="5" rx="2.5" fill="#93c5fd" data-prog/>
+          <rect x="8" y="${m.h - 11}" width="${m.w - 16}" height="5" rx="2.5" fill="#08090a"/>
+          <rect x="8" y="${m.h - 11}" width="0" height="5" rx="2.5" fill="#d4d7db" data-prog/>
         </g>`;
       }).join("")}
     </svg>`;
@@ -296,7 +296,7 @@
     const w = 600 / 12;
     $("scHourly").innerHTML = bars.map(([i, v], j) => {
       const bh = (v / max) * 68, x = j * w + 4, lab = String(new Date(i * 3600e3).getHours()).padStart(2, "0");
-      return `<rect x="${x}" y="${72 - bh}" width="${w - 8}" height="${bh}" rx="3" fill="${j === 11 ? "#e8a33d" : "#3b82f6"}" opacity="${j === 11 ? 1 : 0.75}"><title>${lab}:00 · ${fmt(v)} ${L("adet", "pcs")}</title></rect>
+      return `<rect x="${x}" y="${72 - bh}" width="${w - 8}" height="${bh}" rx="3" fill="${j === 11 ? "#ff6a2b" : "#8a9099"}" opacity="${j === 11 ? 1 : 0.75}"><title>${lab}:00 · ${fmt(v)} ${L("adet", "pcs")}</title></rect>
         <text x="${x + (w - 8) / 2}" y="86" text-anchor="middle" fill="#93a3b8" style="font:10px var(--mono)">${lab}</text>`;
     }).join("");
     $("scHourlyTotal").textContent = L("toplam ", "total ") + fmt(tot);
@@ -331,7 +331,7 @@
         <dt>${L("Fire", "Scrap")}</dt><dd>${m.job ? fmt(m.job.fire) + L(" adet", " pcs") : "—"}</dd>
         <dt>${L("Çalışan", "Crew")}</dt><dd>${m.kisi} ${L("kişi", "people")}</dd>
       </dl>
-      <div class="bar"><i style="width:${Math.round(prog * 100)}%;background:#93c5fd"></i></div>
+      <div class="bar"><i style="width:${Math.round(prog * 100)}%;background:#d4d7db"></i></div>
       <div class="oee">${row(L("Kullanılabilirlik", "Availability"), o.A, "#38bdf8")}${row(L("Performans", "Performance"), o.P, "#a78bfa")}${row(L("Kalite", "Quality"), o.Q, "#34d399")}${row("OEE", o.O, "#e8a33d")}</div>
       <h4 style="margin-top:12px">${L("Son olaylar", "Recent events")}</h4>
       <ul class="log">${m.ev.map((e) => `<li class="${e.cls}"><time>${hhmm(new Date(T0 + e.t * 60e3))}</time>${esc(e.text.replace(m.kod + " · ", ""))}</li>`).join("") || '<li class="empty">—</li>'}</ul>
